@@ -33,7 +33,8 @@ const inventorySchema = z.object({
   expiry: z.string().trim().min(3, "Enter an expiry label"),
 });
 
-type InventoryForm = z.infer<typeof inventorySchema>;
+type InventoryFormInput = z.input<typeof inventorySchema>;
+type InventoryForm = z.output<typeof inventorySchema>;
 
 function SalesChart() {
   const [range, setRange] = useState("This week");
@@ -96,8 +97,8 @@ export function InventoryPage() {
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<InventoryItem | null>(null);
   const categories = ["All", "Low stock", "Expiring", ...Array.from(new Set(inventory.map((item) => item.category)))];
-  const form = useForm<InventoryForm>({ resolver: zodResolver(inventorySchema), defaultValues: { name: "", generic: "", category: "Other", stock: 24, reorder: 20, price: 5, expiry: "Dec 2027" } });
-  const editForm = useForm<InventoryForm>({ resolver: zodResolver(inventorySchema) });
+  const form = useForm<InventoryFormInput, unknown, InventoryForm>({ resolver: zodResolver(inventorySchema), defaultValues: { name: "", generic: "", category: "Other", stock: 24, reorder: 20, price: 5, expiry: "Dec 2027" } });
+  const editForm = useForm<InventoryFormInput, unknown, InventoryForm>({ resolver: zodResolver(inventorySchema) });
 
   const filtered = inventory.filter((item) => {
     const text = `${item.name} ${item.generic} ${item.category}`.toLowerCase().includes(query.toLowerCase());

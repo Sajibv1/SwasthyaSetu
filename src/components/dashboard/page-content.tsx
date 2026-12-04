@@ -303,14 +303,22 @@ function Medications({ reminders, onToggle }: { reminders: Reminder[]; onToggle:
   </>;
 }
 
+function getPharmacyAvailability(pharmacy: (typeof pharmacies)[number]) {
+  const inStockCount = pharmacy.stock.filter((item) => item.stock === "In stock").length;
+  if (inStockCount === pharmacy.stock.length && inStockCount > 0) return "Sample stock available";
+  if (inStockCount > 0 || pharmacy.stock.some((item) => item.stock === "Limited")) return "Limited sample stock";
+  return "Out of stock";
+}
+
 function Pharmacies() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState<string | null>(null);
   const filters = ["All", "Open now", "Available", "Closest"];
   const filtered = pharmacies.filter((pharmacy) => {
+    const availability = getPharmacyAvailability(pharmacy);
     const matchesText = `${pharmacy.name} ${pharmacy.area}`.toLowerCase().includes(query.toLowerCase());
-    const matchesFilter = filter === "All" || (filter === "Open now" && pharmacy.open) || (filter === "Available" && !pharmacy.availability.includes("Limited")) || filter === "Closest";
+    const matchesFilter = filter === "All" || (filter === "Open now" && pharmacy.open) || (filter === "Available" && !availability.includes("Limited") && availability !== "Out of stock") || filter === "Closest";
     return matchesText && matchesFilter;
   }).sort((a, b) => filter === "Closest" ? parseFloat(a.distance) - parseFloat(b.distance) : 0);
 
@@ -323,7 +331,7 @@ function Pharmacies() {
       <div className="pharmacy-grid">{filtered.map((pharmacy) => <article className="pharmacy-card" key={pharmacy.name}>
         <div className="pharmacy-title"><span className={`pharmacy-logo ${pharmacy.tint}`}><Store size={16} /></span><span><h3>{pharmacy.name}</h3><p>{pharmacy.area}</p></span><span className={`status-badge${pharmacy.open ? "" : " pending"}`}>{pharmacy.open ? "Open" : "Closed"}</span></div>
         <div className="pharmacy-meta"><span><MapPin size={11} /> {pharmacy.distance}</span><span><Star size={11} /> {pharmacy.rating} demo</span></div>
-        <div className="inventory-availability"><span>{pharmacy.availability}</span><button type="button" className="ui-button" onClick={() => setSelected(pharmacy.name)}>View pharmacy</button></div>
+        <div className="inventory-availability"><span>{getPharmacyAvailability(pharmacy)}</span><button type="button" className="ui-button" onClick={() => setSelected(pharmacy.name)}>View pharmacy</button></div>
       </article>)}</div>
       {!filtered.length && <div className="empty-state"><b>No demo pharmacies match</b><p>Try a different name or area.</p></div>}
     </Panel>
@@ -417,7 +425,7 @@ function Inventory({ inventory, setInventory }: { inventory: InventoryItem[]; se
       toast.error("Enter a medicine name and valid stock quantity.");
       return;
     }
-    setInventory([...inventory, { name: newName.trim(), category: "Other", stock: Number(newStock), reorder: 20, price: 5, expiry: "Not set" }]);
+    setInventory([...inventory, { id: `new-${Date.now()}`, name: newName.trim(), generic: newName.trim(), category: "Other", stock: Number(newStock), reorder: 20, price: 5, expiry: "Not set", expiresSoon: false }]);
     setNewName("");
     setNewStock("24");
     setShowAdd(false);
@@ -533,7 +541,7 @@ function MaternalDashboard() {
     { label: "Visits scheduled", value: "06", change: "This week", icon: <CalendarDays size={15} />, tint: "blue-icon" },
     { label: "Follow-ups due", value: "03", change: "Review schedule", icon: <BellRing size={15} />, tint: "peach-icon", warning: true },
     { label: "Clinician-reviewed notes", value: "12", change: "Sample records", icon: <BadgeCheck size={15} />, tint: "purple-icon" },
-  ]} /><Panel title="Antenatal visit schedule" subtitle="Fictional records · all values for demonstration"><div className="table-wrap"><table className="data-table"><thead><tr><th>Patient</th><th>Area</th><th>Pregnancy stage</th><th>Next visit</th><th>Review status</th><th>Action</th></tr></thead><tbody>{maternalVisits.map((visit) => <tr key={visit.name}><td><span className="table-primary">{visit.name}</span><span className="table-secondary">Fictional community profile</span></td><td>{visit.area}</td><td>{visit.week}</td><td>{visit.visit}</td><td><span className={`status-badge${visited.includes(visit.name) ? "" : " pending"}`}>{visited.includes(visit.name) ? "Visit logged" : "Clinician reviewed"}</span></td><td><button className="table-action-link" type="button" onClick={() => { setVisited((list) => list.includes(visit.name) ? list : [...list, visit.name]); toast.success("Demo follow-up marked complete."); }}>Log follow-up</button></td></tr>)}</tbody></table></div></Panel><div className="content-grid equal"><Panel title="Care visit timeline" subtitle="Example steps for a community follow-up"><div className="schedule-list"><div className="schedule-item"><span className="schedule-indicator"><Check size={12} /></span><span className="schedule-copy"><b>Routine antenatal visit</b><small>10 May · Fictional record</small></span><span className="status-badge">Complete</span></div><div className="schedule-item"><span className="schedule-indicator amber"><CalendarDays size={12} /></span><span className="schedule-copy"><b>Next scheduled check-in</b><small>18 May · Sample schedule</small></span><span className="status-badge pending">Planned</span></div></div></Panel><Panel title="Referral coordination" subtitle="Demo follow-up status"><div className="notice-banner"><Stethoscope size={13} /><span>One fictional referral is marked as awaiting clinician review. Follow your organization’s established clinical workflow.</span></div></Panel></div></>;
+  ]} /><Panel title="Antenatal visit schedule" subtitle="Fictional records · all values for demonstration"><div className="table-wrap"><table className="data-table"><thead><tr><th>Patient</th><th>Area</th><th>Pregnancy stage</th><th>Next visit</th><th>Review status</th><th>Action</th></tr></thead><tbody>{maternalVisits.map((visit) => <tr key={visit.name}><td><span className="table-primary">{visit.name}</span><span className="table-secondary">Fictional community profile</span></td><td>{visit.area}</td><td>{visit.week}</td><td>{visit.nextVisit}</td><td><span className={`status-badge${visited.includes(visit.name) ? "" : " pending"}`}>{visited.includes(visit.name) ? "Visit logged" : "Clinician reviewed"}</span></td><td><button className="table-action-link" type="button" onClick={() => { setVisited((list) => list.includes(visit.name) ? list : [...list, visit.name]); toast.success("Demo follow-up marked complete."); }}>Log follow-up</button></td></tr>)}</tbody></table></div></Panel><div className="content-grid equal"><Panel title="Care visit timeline" subtitle="Example steps for a community follow-up"><div className="schedule-list"><div className="schedule-item"><span className="schedule-indicator"><Check size={12} /></span><span className="schedule-copy"><b>Routine antenatal visit</b><small>10 May · Fictional record</small></span><span className="status-badge">Complete</span></div><div className="schedule-item"><span className="schedule-indicator amber"><CalendarDays size={12} /></span><span className="schedule-copy"><b>Next scheduled check-in</b><small>18 May · Sample schedule</small></span><span className="status-badge pending">Planned</span></div></div></Panel><Panel title="Referral coordination" subtitle="Demo follow-up status"><div className="notice-banner"><Stethoscope size={13} /><span>One fictional referral is marked as awaiting clinician review. Follow your organization’s established clinical workflow.</span></div></Panel></div></>;
 }
 
 const adminRoles: { label: string; count: string; icon: LucideIcon }[] = [
