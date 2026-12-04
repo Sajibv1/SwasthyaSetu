@@ -39,7 +39,7 @@ function SalesChart() {
   const [range, setRange] = useState("This week");
   return (
     <ChartCard title="Sales overview" subtitle={`Fictional daily sales · BDT · ${range.toLowerCase()}`} range={range} ranges={["This week", "Last week"]} onRange={setRange}>
-      <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={range === "This week" ? salesData : previousSalesData} margin={{ top: 12, right: 8, left: -12 }}><CartesianGrid stroke="#f0f3f1" vertical={false} /><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#98a39c", fontSize: 11 }} /><YAxis tickLine={false} axisLine={false} tick={{ fill: "#a1aaa5", fontSize: 11 }} /><Tooltip contentStyle={{ border: "1px solid #e8eeea", borderRadius: 8, fontSize: 12 }} /><Area type="monotone" dataKey="sales" stroke="#0F9D78" strokeWidth={2} fill="#0F9D7822" /></AreaChart></ResponsiveContainer></div>
+      <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={range === "This week" ? salesData : previousSalesData} margin={{ top: 12, right: 8, left: -12 }}><CartesianGrid stroke="#f0f3f1" vertical={false} /><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#98a39c", fontSize: 12 }} /><YAxis tickLine={false} axisLine={false} tick={{ fill: "#a1aaa5", fontSize: 12 }} /><Tooltip contentStyle={{ border: "1px solid #e8eeea", borderRadius: 8, fontSize: 13 }} /><Area type="monotone" dataKey="sales" stroke="#0F9D78" strokeWidth={2} fill="#0F9D7822" /></AreaChart></ResponsiveContainer></div>
     </ChartCard>
   );
 }
@@ -208,7 +208,7 @@ export function AnalyticsPage() {
       <div className="content-grid">
         <SalesChart />
         <ChartCard title="Sample order volume" subtitle="Fictional orders per day">
-          <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={salesData} margin={{ top: 12, right: 8, left: -12 }}><CartesianGrid stroke="#f0f3f1" vertical={false} /><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#98a39c", fontSize: 11 }} /><YAxis tickLine={false} axisLine={false} tick={{ fill: "#a1aaa5", fontSize: 11 }} /><Tooltip /><Bar dataKey="orders" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={26} /></BarChart></ResponsiveContainer></div>
+          <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={salesData} margin={{ top: 12, right: 8, left: -12 }}><CartesianGrid stroke="#f0f3f1" vertical={false} /><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#98a39c", fontSize: 12 }} /><YAxis tickLine={false} axisLine={false} tick={{ fill: "#a1aaa5", fontSize: 12 }} /><Tooltip /><Bar dataKey="orders" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={26} /></BarChart></ResponsiveContainer></div>
         </ChartCard>
       </div>
       <Panel title="Illustrative inventory insight" subtitle="Clearly labeled demonstration card">

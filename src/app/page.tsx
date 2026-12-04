@@ -11,6 +11,7 @@ import {
   ClipboardList,
   HeartPulse,
   MapPin,
+  Menu,
   Pill,
   ScanLine,
   ShieldCheck,
@@ -77,8 +78,21 @@ export default function Home() {
             Sign in
           </Link>
           <Link className="button button-dark" href="/patient/dashboard">
-            Explore demo <ArrowRight size={16} />
+            Explore <span>demo</span> <ArrowRight size={16} />
           </Link>
+          <details className="marketing-mobile-menu">
+            <summary aria-label="Open navigation menu">
+              <Menu size={18} />
+            </summary>
+            <nav className="marketing-mobile-panel" aria-label="Mobile marketing navigation">
+              <a href="#how-it-works">How it works <ChevronRight size={15} /></a>
+              <a href="#features">Platform <ChevronRight size={15} /></a>
+              <a href="#impact">Our impact <ChevronRight size={15} /></a>
+              <div className="marketing-mobile-divider" />
+              <Link href="/signin">Sign in <ArrowRight size={15} /></Link>
+              <Link href="/patient/assistant">Language (EN / বাং) <ChevronRight size={15} /></Link>
+            </nav>
+          </details>
         </div>
       </header>
 

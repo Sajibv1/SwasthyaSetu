@@ -50,9 +50,9 @@ export function PatientDashboard() {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={range === "This week" ? adherenceData : previousAdherenceData} barGap={5} margin={{ top: 16, right: 3, bottom: 0, left: -20 }}>
                 <CartesianGrid stroke="#f0f3f1" vertical={false} />
-                <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#98a39c", fontSize: 11 }} />
-                <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fill: "#a1aaa5", fontSize: 11 }} />
-                <Tooltip cursor={{ fill: "#f6f9f7" }} contentStyle={{ border: "1px solid #e8eeea", borderRadius: 8, fontSize: 12 }} />
+                <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#86928b", fontSize: 12 }} />
+                <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fill: "#8f9a94", fontSize: 12 }} />
+                <Tooltip cursor={{ fill: "#f6f9f7" }} contentStyle={{ border: "1px solid #e8eeea", borderRadius: 8, fontSize: 13 }} />
                 <Bar dataKey="taken" name="Taken" fill="#0F9D78" radius={[4, 4, 0, 0]} maxBarSize={16} />
                 <Bar dataKey="scheduled" name="Scheduled" fill="#dcebe3" radius={[4, 4, 0, 0]} maxBarSize={16} />
               </BarChart>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
   Bell,
@@ -11,6 +11,7 @@ import {
   FileText,
   HeartPulse,
   LayoutDashboard,
+  Menu,
   MessageCircle,
   Package,
   PanelLeftClose,
@@ -22,6 +23,7 @@ import {
   Stethoscope,
   Store,
   UsersRound,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -87,6 +89,7 @@ export function AppShell({
   const [showSearch, setShowSearch] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [language, setLanguage] = useState<"en" | "bn">("en");
   const currentLabel = roleLinks[role].find((item) => item.href === pathname)?.label ?? section;
   const translate = (label: string) => language === "bn" ? bengaliLabels[label] ?? label : label;
@@ -96,25 +99,66 @@ export function AppShell({
   );
   const mobileLinks = roleLinks[role].slice(0, 4);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
+
   function switchRole(nextRole: string) {
     const target = roleLinks[nextRole as Role]?.[0];
     if (target) router.push(target.href);
   }
 
   return (
-    <div className={`app-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
+    <div className={`app-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}${mobileMenuOpen ? " mobile-menu-open" : ""}`}>
+      <button type="button" className="sidebar-backdrop" aria-label="Close navigation menu" onClick={() => setMobileMenuOpen(false)} />
       <aside className="app-sidebar">
-        <Link href="/" className="brand-lockup sidebar-brand">
-          <span className="brand-mark"><HeartPulse size={19} strokeWidth={2.5} /></span>
-          <span><strong>SwasthyaSetu</strong><small>স্বাস্থ্যসেতু</small></span>
-        </Link>
+        <div className="sidebar-top-row">
+          <Link href="/" className="brand-lockup sidebar-brand" onClick={() => setMobileMenuOpen(false)}>
+            <span className="brand-mark"><HeartPulse size={19} strokeWidth={2.5} /></span>
+            <span><strong>SwasthyaSetu</strong><small>স্বাস্থ্যসেতু</small></span>
+          </Link>
+          <button type="button" className="sidebar-close" aria-label="Close navigation menu" onClick={() => setMobileMenuOpen(false)}>
+            <X size={17} />
+          </button>
+        </div>
+        <div className="search-box drawer-search">
+          <Search size={14} aria-hidden="true" />
+          <input
+            aria-label="Search SwasthyaSetu"
+            placeholder={language === "bn" ? "পৃষ্ঠা খুঁজুন..." : "Search pages..."}
+            value={query}
+            onFocus={() => setShowSearch(true)}
+            onChange={(event) => { setQuery(event.target.value); setShowSearch(true); }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && searchResults[0]) {
+                setMobileMenuOpen(false);
+                router.push(searchResults[0].href);
+              }
+              if (event.key === "Escape") setShowSearch(false);
+            }}
+          />
+          {showSearch && query && (
+            <div className="search-popover">
+              {searchResults.length ? searchResults.map((item) => (
+                <Link href={item.href} key={item.href} onClick={() => { setShowSearch(false); setQuery(""); setMobileMenuOpen(false); }}>
+                  <Search size={12} />{item.label}
+                </Link>
+              )) : <span className="search-empty">No matching pages</span>}
+            </div>
+          )}
+        </div>
         <div className="sidebar-role">{language === "bn" ? `${translate(roleNames[role])} ওয়ার্কস্পেস` : `${roleNames[role].toUpperCase()} WORKSPACE`}</div>
         <nav className="sidebar-nav" aria-label={`${roleNames[role]} navigation`}>
           {roleLinks[role].map((item) => {
             const Icon = icons[item.icon];
             const active = pathname === item.href;
             return (
-              <Link className={`sidebar-link${active ? " active" : ""}`} href={item.href} key={item.href}>
+              <Link className={`sidebar-link${active ? " active" : ""}`} href={item.href} key={item.href} onClick={() => setMobileMenuOpen(false)}>
                 <Icon aria-hidden="true" />
                 <span>{translate(item.label)}</span>
               </Link>
@@ -125,7 +169,7 @@ export function AppShell({
           <div className="help-card">
             <b>Here for your health</b>
             <p>Need a little guidance finding your way?</p>
-            <Link href="/patient/assistant">Visit health assistant →</Link>
+            <Link href="/patient/assistant" onClick={() => setMobileMenuOpen(false)}>Visit health assistant →</Link>
           </div>
           <div className="profile-mini">
             <span className="profile-avatar">{role === "pharmacy" ? "GC" : role === "doctor" ? "DR" : role === "health-worker" ? "CH" : role === "admin" ? "AD" : "SR"}</span>
@@ -138,6 +182,9 @@ export function AppShell({
       <div className="app-main">
         <header className="app-header">
           <div className="header-leading">
+            <button className="header-icon mobile-drawer-toggle" type="button" aria-label="Open navigation menu" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)}>
+              <Menu size={18} />
+            </button>
             <button className="header-icon sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(!sidebarCollapsed)}>
               {sidebarCollapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
             </button>
