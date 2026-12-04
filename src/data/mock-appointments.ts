@@ -1,0 +1,66 @@
+import type { Appointment, DemoPatient } from "@/types/domain";
+
+export const patients: DemoPatient[] = [
+  {
+    id: "samira",
+    name: "Samira Rahman",
+    age: "34 years",
+    sex: "Female",
+    area: "Dhanmondi, Dhaka",
+    condition: "Type 2 diabetes follow-up",
+    visit: "Today, 10:30 AM",
+    initials: "SR",
+    consent: "Sample consent on file for this fictional record",
+    notes: "Routine follow-up. Patient asked to review a sample medicine list. Demonstration note only.",
+    prescriptions: [
+      { medicine: "Metformin 500 mg", date: "12 May 2026", status: "Active demo" },
+      { medicine: "Vitamin D3 1000 IU", date: "12 May 2026", status: "Active demo" },
+    ],
+  },
+  {
+    id: "tanvir",
+    name: "Tanvir Ahmed",
+    age: "51 years",
+    sex: "Male",
+    area: "Mohammadpur, Dhaka",
+    condition: "Hypertension review",
+    visit: "Today, 11:15 AM",
+    initials: "TA",
+    consent: "Sample consent on file for this fictional record",
+    notes: "Blood pressure values in this record are sample entries for the interface.",
+    prescriptions: [{ medicine: "Amlodipine 5 mg", date: "02 May 2026", status: "Active demo" }],
+  },
+  {
+    id: "nusrat",
+    name: "Nusrat Jahan",
+    age: "28 years",
+    sex: "Female",
+    area: "Lalmatia, Dhaka",
+    condition: "Routine follow-up",
+    visit: "Today, 12:00 PM",
+    initials: "NJ",
+    consent: "Sample consent on file for this fictional record",
+    notes: "General wellness visit. No clinical conclusion is implied.",
+    prescriptions: [{ medicine: "Folic acid 5 mg", date: "20 Apr 2026", status: "Completed demo" }],
+  },
+  {
+    id: "fahim",
+    name: "Fahim Chowdhury",
+    age: "43 years",
+    sex: "Male",
+    area: "Kalabagan, Dhaka",
+    condition: "Cholesterol review",
+    visit: "Tomorrow, 09:00 AM",
+    initials: "FC",
+    consent: "Sample consent on file for this fictional record",
+    notes: "Lifestyle discussion placeholder. Educational demo only.",
+    prescriptions: [],
+  },
+];
+
+export const appointments: Appointment[] = [
+  { id: "a1", patientId: "samira", patientName: "Samira Rahman", time: "10:30 AM", type: "Diabetes follow-up", dateLabel: "Today", day: "14", month: "DEC" },
+  { id: "a2", patientId: "tanvir", patientName: "Tanvir Ahmed", time: "11:15 AM", type: "Hypertension review", dateLabel: "Today", day: "14", month: "DEC" },
+  { id: "a3", patientId: "nusrat", patientName: "Nusrat Jahan", time: "12:00 PM", type: "Routine follow-up", dateLabel: "Today", day: "14", month: "DEC" },
+  { id: "a4", patientId: "fahim", patientName: "Fahim Chowdhury", time: "09:00 AM", type: "Cholesterol review", dateLabel: "Tomorrow", day: "15", month: "DEC" },
+];
