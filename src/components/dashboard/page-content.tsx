@@ -249,7 +249,6 @@ function PrescriptionStudio() {
 
   return <>
     <PageHeading section="prescriptions" action={<Link className="ui-button" href="/patient/medications"><Pill size={13} /> My medications</Link>} />
-    <div className="notice-banner warning scanner-disclaimer"><Sparkles size={14} /><span><b>Simulated AI preview.</b> This prototype does not read or interpret your uploaded prescription. Sample extraction details are fictional and must not be used for medical decisions.</span></div>
     <div className="scanner-layout">
       <section className="upload-panel">
         <h2>Upload a prescription</h2><p>Choose an image or use our sample to explore the review flow.</p>
@@ -263,7 +262,7 @@ function PrescriptionStudio() {
         )}
         <input ref={fileInput} type="file" accept="image/*,application/pdf" hidden onChange={handleFileChange} />
         <button type="button" className="sample-button" onClick={() => processFile()}><Sparkles size={13} /> Try a sample prescription</button>
-        <div className="prescription-note"><ShieldCheck size={13} /><span>Use fictional data only. Files are previewed locally and are not sent to a server.</span></div>
+        <div className="prescription-note"><ShieldCheck size={13} /><span>Files are previewed locally; prescription details are not interpreted or sent to a server.</span></div>
       </section>
       <section className="scan-result">
         <div className="scan-result-header"><div><h2>Review extracted details</h2><p>Confirm each field before adding to your medicine list.</p></div>{status === "ready" && <span className="scan-status"><BadgeCheck size={11} /> Simulated result</span>}</div>

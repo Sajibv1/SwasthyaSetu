@@ -365,7 +365,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .quick-link-icon.purple-icon { color: #826db3; }
 
 .confirmation-banner { margin-top: 10px; }
-.scanner-disclaimer { margin: -4px 0 16px; }
 .prescription-history, .medication-panels { margin-top: 16px; }
 .notes-button { margin-top: 12px; }
 
@@ -422,7 +421,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .notice-banner svg { flex-shrink: 0; margin-top: 2px; color: #438c69; }
 .notice-banner.warning { color: #7b6645; border-color: #f0e5d2; background: #fffaf1; }
 .notice-banner.warning svg { color: #c39354; }
-.page-content > .notice-banner:not(.scanner-disclaimer) { margin: 0 0 16px; }
+.page-content > .notice-banner { margin: 0 0 16px; }
 .page-content > .panel + .notice-banner { margin: 16px 0 0; }
 
 /* Modals */
