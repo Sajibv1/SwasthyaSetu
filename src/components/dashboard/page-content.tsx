@@ -154,7 +154,7 @@ function AdherencePanel() {
 function TodaySchedule({ reminders, onToggle }: { reminders: Reminder[]; onToggle: (index: number) => void }) {
   return (
     <Panel title="Today’s routine" subtitle="Your medication schedule" action={<Link className="panel-link" href="/patient/medications">See schedule <ArrowRight size={12} /></Link>}>
-      <div className="schedule-list">{reminders.map((item, index) => (
+      <div className="schedule-list routine-schedule-list">{reminders.map((item, index) => (
         <div className="schedule-item" key={`${item.name}-${item.time}`}>
           <span className="schedule-time">{item.time.replace(" AM", "").replace(" PM", "")}</span>
           <span className={`schedule-indicator${index === 1 ? " amber" : ""}`}>{item.done ? <Check size={12} /> : <Pill size={12} />}</span>

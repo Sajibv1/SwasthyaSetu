@@ -218,14 +218,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .schedule-list { display: grid; }
 .schedule-item { min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 11px; padding: 8px 0; border-bottom: 1px solid #f0f3f1; }
+.routine-schedule-list .schedule-item { flex-wrap: nowrap; gap: 8px; }
 .schedule-item:last-child { border-bottom: 0; }
 .schedule-time { min-width: 48px; color: #828f87; font-size: var(--fs-sm); white-space: nowrap; }
+.routine-schedule-list .schedule-time { min-width: 38px; }
 .schedule-indicator { width: 28px; height: 28px; flex-shrink: 0; display: grid; place-items: center; border-radius: 8px; color: #198466; background: #e8f5ee; }
 .schedule-indicator.amber { color: #b17c42; background: #fbf1e2; }
 .schedule-copy { display: flex; flex: 1; min-width: 140px; flex-direction: column; gap: 3px; }
+.routine-schedule-list .schedule-copy { min-width: 0; }
 .schedule-copy b { font-size: var(--fs-ui); font-weight: 600; }
 .schedule-copy small { color: #7d8982; font-size: var(--fs-sm); }
 .schedule-action { min-height: 32px; padding: 0 11px; border: 1px solid #e3eae6; border-radius: 6px; color: #527160; background: white; font-size: var(--fs-xs); font-weight: 600; cursor: pointer; white-space: nowrap; }
+.routine-schedule-list .schedule-action { padding: 0 8px; }
 .schedule-action.done { color: #208564; border-color: #dcefe4; background: #f2faf5; }
 
 .appointment-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 0; border-bottom: 1px solid #f0f3f1; }
