@@ -414,7 +414,6 @@ function Pharmacies() {
 
   return <>
     <PageHeading section="pharmacies" action={<button className="ui-button" type="button" onClick={() => toast.info("Showing sample pharmacies around Dhanmondi, Dhaka.")}><MapPin size={13} /> Dhanmondi, Dhaka <ChevronDown size={11} /></button>} />
-    <div className="notice-banner warning"><AlertCircle size={13} /><span>All pharmacy locations, hours, prices, and availability are fictional sample data—not live inventory.</span></div>
     <Panel title="Explore local pharmacies" subtitle="Search by pharmacy name or neighborhood">
       <label className="inline-search"><Search size={13} /><input aria-label="Search pharmacies" placeholder="Search pharmacy or area..." value={query} onChange={(event) => setQuery(event.target.value)} /></label>
       <div className="filter-row pharmacy-filters">{filters.map((item) => <button key={item} type="button" onClick={() => setFilter(item)} className={`filter-chip${filter === item ? " selected" : ""}`}>{item}</button>)}</div>
