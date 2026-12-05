@@ -63,6 +63,8 @@ import {
   type InventoryItem,
   type Role,
 } from "@/data/demo-data";
+import { appointments as patientAppointments } from "@/data/mock-appointments";
+import { useDemoStore } from "@/store/use-demo-store";
 import type { LucideIcon } from "lucide-react";
 
 type Props = { role: Role; section: string };
@@ -165,22 +167,34 @@ function TodaySchedule({ reminders, onToggle }: { reminders: Reminder[]; onToggl
 }
 
 function AppointmentsPanel() {
+  const completedAppointments = useDemoStore((state) => state.completedAppointments);
+  const appointments = patientAppointments.filter((item) => item.patientId === "samira");
+
   return (
-    <Panel title="Upcoming appointments" subtitle="Your next care touchpoints" action={<Link className="panel-link" href="/doctor/appointments">View calendar <ArrowRight size={12} /></Link>}>
-      <div className="appointment-row"><span className="appointment-date"><b>18</b><small>MAY</small></span><span className="appointment-copy"><b>Dr. Ayesha Rahman</b><small>General check-up · 10:30 AM</small></span><span className="status-badge">Confirmed</span></div>
-      <div className="appointment-row"><span className="appointment-date"><b>24</b><small>MAY</small></span><span className="appointment-copy"><b>Community health visit</b><small>Follow-up · 02:00 PM</small></span><span className="status-badge pending">Upcoming</span></div>
+    <Panel title="Appointments and visit history" subtitle="Visit status from your doctor">
+      {appointments.map((item) => {
+        const completed = completedAppointments.includes(item.patientId);
+        return <div className="appointment-row" key={item.id}>
+          <span className="appointment-date"><b>{item.day}</b><small>{item.month}</small></span>
+          <span className="appointment-copy"><b>Dr. Ayesha Rahman</b><small>{item.type} · {item.time}</small></span>
+          <span className={`status-badge${completed ? "" : " pending"}`}>{completed ? "Check-up complete" : item.dateLabel === "Today" ? "Confirmed" : "Upcoming"}</span>
+        </div>;
+      })}
     </Panel>
   );
 }
 
 function PatientDashboard({ reminders, onToggle }: { reminders: Reminder[]; onToggle: (index: number) => void }) {
+  const completedAppointments = useDemoStore((state) => state.completedAppointments);
+  const upcomingAppointments = patientAppointments.filter((item) => item.patientId === "samira" && !completedAppointments.includes(item.patientId));
+
   return <>
     <PageHeading section="dashboard" action={<Link className="ui-button primary" href="/patient/prescriptions"><Upload size={13} /> Add prescription</Link>} />
     <StatCards items={[
       { label: "Active prescriptions", value: "03", change: "+1", icon: <FileText size={15} />, tint: "mint-icon" },
       { label: "Reminders today", value: String(reminders.filter((item) => !item.done).length).padStart(2, "0"), change: "On track", icon: <BellRing size={15} />, tint: "peach-icon" },
       { label: "Routine completed", value: `${Math.round(reminders.filter((item) => item.done).length / reminders.length * 100)}%`, change: "+8%", icon: <CheckCircle2 size={15} />, tint: "blue-icon" },
-      { label: "Upcoming visits", value: "02", change: "Next: 18 May", icon: <CalendarDays size={15} />, tint: "purple-icon" },
+      { label: "Upcoming visits", value: String(upcomingAppointments.length).padStart(2, "0"), change: upcomingAppointments.length ? `Next: ${upcomingAppointments[0].dateLabel}` : "Visit completed", icon: <CalendarDays size={15} />, tint: "purple-icon" },
     ]} />
     <div className="content-grid"><AdherencePanel /><TodaySchedule reminders={reminders} onToggle={onToggle} /></div>
     <div className="content-grid equal"><AppointmentsPanel /><Panel title="Quick access" subtitle="Your connected care tools"><div className="quick-links">
@@ -636,13 +650,13 @@ const initialAppointmentTimes: Record<string, string> = {
 
 type DoctorAppointment = {
   id: string;
+  patientId: string | null;
   patientName: string;
   patientContact: string;
   visitType: string;
   dateKey: (typeof doctorWeek)[number]["key"];
   time: string;
   source: "sample" | "entered";
-  completed: boolean;
 };
 
 function formatAppointmentTime(time: string) {
@@ -652,15 +666,17 @@ function formatAppointmentTime(time: string) {
 
 function DoctorAppointments() {
   const [selectedDate, setSelectedDate] = useState<(typeof doctorWeek)[number]["key"]>(doctorWeek[0].key);
+  const completedAppointments = useDemoStore((state) => state.completedAppointments);
+  const completeAppointment = useDemoStore((state) => state.completeAppointment);
   const [appointments, setAppointments] = useState<DoctorAppointment[]>(() => patients.map((patient) => ({
     id: patient.id,
+    patientId: patient.id,
     patientName: patient.name,
     patientContact: "",
     visitType: patient.condition,
     dateKey: doctorWeek[0].key,
     time: initialAppointmentTimes[patient.id],
     source: "sample",
-    completed: false,
   })));
   const [showAdd, setShowAdd] = useState(false);
   const [newPatientName, setNewPatientName] = useState("");
@@ -682,17 +698,20 @@ function DoctorAppointments() {
     </div>
     <Panel title="Upcoming consultations" subtitle={`Appointments for ${selectedDay.day} ${selectedDay.date}`}>
       {selectedAppointments.length ? <div className="table-wrap"><table className="data-table"><thead><tr><th>Time</th><th>Patient</th><th>Visit type</th><th>Record</th><th>Status</th><th>Action</th></tr></thead><tbody>
-        {selectedAppointments.map((appointment) => <tr key={appointment.id}>
+        {selectedAppointments.map((appointment) => {
+          const completed = completedAppointments.includes(appointment.patientId ?? appointment.id);
+          return <tr key={appointment.id}>
           <td>{formatAppointmentTime(appointment.time)}</td>
           <td><span className="table-primary">{appointment.patientName}</span>{appointment.patientContact && <span className="table-secondary">{appointment.patientContact}</span>}</td>
           <td>{appointment.visitType}</td>
           <td><span className="status-badge">{appointment.source === "sample" ? "Fictional sample" : "Entered this session"}</span></td>
-          <td><span className={`status-badge${appointment.completed ? " neutral" : " pending"}`}>{appointment.completed ? "Completed" : "Upcoming"}</span></td>
-          <td><button className="table-action-link" type="button" disabled={appointment.completed} onClick={() => {
-            setAppointments((current) => current.map((item) => item.id === appointment.id ? { ...item, completed: true } : item));
-            toast.success("Appointment updated.");
-          }}>{appointment.completed ? "Completed" : "Mark complete"}</button></td>
-        </tr>)}
+          <td><span className={`status-badge${completed ? " neutral" : " pending"}`}>{completed ? "Completed" : "Upcoming"}</span></td>
+          <td><button className="table-action-link" type="button" disabled={completed} onClick={() => {
+            completeAppointment(appointment.patientId ?? appointment.id);
+            toast.success(appointment.patientId ? "Visit marked complete. The patient can now see the update." : "Appointment marked complete.");
+          }}>{completed ? "Completed" : "Mark complete"}</button></td>
+        </tr>;
+        })}
       </tbody></table></div> : <div className="empty-state"><b>No appointments scheduled</b><p>Add an appointment for this date to see it here.</p></div>}
     </Panel>
     {showAdd && <Modal title="Add appointment" description="Appointments are kept only while this page is open; they are not sent to a clinic." onClose={() => setShowAdd(false)}>
@@ -706,13 +725,13 @@ function DoctorAppointments() {
         }
         setAppointments((current) => [...current, {
           id: crypto.randomUUID(),
+          patientId: patients.find((patient) => patient.name.toLowerCase() === patientName.toLowerCase())?.id ?? null,
           patientName,
           patientContact: newPatientContact.trim(),
           visitType,
           dateKey: newAppointmentDate,
           time: newAppointmentTime,
           source: "entered",
-          completed: false,
         }]);
         setSelectedDate(newAppointmentDate);
         setShowAdd(false);
