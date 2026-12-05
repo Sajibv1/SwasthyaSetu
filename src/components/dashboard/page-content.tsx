@@ -289,6 +289,10 @@ function PrescriptionStudio() {
       <div className="table-wrap"><table className="data-table"><thead><tr><th>Prescription</th><th>Provider</th><th>Date</th><th>Status</th><th /></tr></thead><tbody>
         <tr><td><span className="table-primary">Metformin · 30 days</span><span className="table-secondary">2 medicines</span></td><td>Dr. A. Rahman</td><td>12 May 2025</td><td><span className="status-badge">Reviewed</span></td><td><Link className="panel-link" href="/patient/medications">View</Link></td></tr>
         <tr><td><span className="table-primary">Vitamin D3 · 14 days</span><span className="table-secondary">1 medicine</span></td><td>Dr. S. Kabir</td><td>29 Apr 2025</td><td><span className="status-badge neutral">Sample record</span></td><td><Link className="panel-link" href="/patient/medications">View</Link></td></tr>
+        <tr><td><span className="table-primary">Omeprazole 20 mg</span><span className="table-secondary">1 medicine</span></td><td>Dr. S. Kabir</td><td>18 Apr 2025</td><td><span className="status-badge neutral">Sample record</span></td><td><Link className="panel-link" href="/patient/medications">View</Link></td></tr>
+        <tr><td><span className="table-primary">Paracetamol 500 mg</span><span className="table-secondary">1 medicine</span></td><td>Dr. N. Chowdhury</td><td>02 Apr 2025</td><td><span className="status-badge">Reviewed</span></td><td><Link className="panel-link" href="/patient/medications">View</Link></td></tr>
+        <tr><td><span className="table-primary">Amlodipine 5 mg</span><span className="table-secondary">1 medicine</span></td><td>Dr. R. Hasan</td><td>18 Mar 2025</td><td><span className="status-badge neutral">Sample record</span></td><td><Link className="panel-link" href="/patient/medications">View</Link></td></tr>
+        <tr><td><span className="table-primary">Cetirizine 10 mg</span><span className="table-secondary">1 medicine</span></td><td>Dr. F. Islam</td><td>05 Mar 2025</td><td><span className="status-badge">Reviewed</span></td><td><Link className="panel-link" href="/patient/medications">View</Link></td></tr>
       </tbody></table></div>
     </Panel>
   </>;
