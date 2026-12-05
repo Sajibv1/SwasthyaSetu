@@ -1,54 +1,62 @@
 # SwasthyaSetu
 
-**Connected healthcare, designed around people and communities.**
+SwasthyaSetu is a frontend prototype for a connected healthcare experience. It brings patient, doctor, pharmacy, community health worker, and administration workflows together in one responsive web application.
 
-SwasthyaSetu is a frontend prototype that brings patient, clinician, pharmacy, community health worker, and administrative workflows into one healthcare experience.
+## Prototype scope
 
-> **Prototype notice:** This project is frontend-only. Some screens use fictional patient, medication, pharmacy, order, and analytics data. Patient records and appointments entered in the doctor workspace are held in page memory only and are lost when you leave the page or reload. The application has no authentication or backend, does not process real prescriptions, and does not provide clinical decision support. Do not enter real patient information or use this prototype to make healthcare decisions.
+This project is for demonstration only. It has no authentication or backend, and its sample records, measurements, pharmacy listings, orders, and analytics are fictional. Interactions are client-side prototypes and may reset when the page is reloaded or left.
 
-## Features
+The prescription interface does not interpret uploaded documents, and the health assistant uses prepared general-information responses rather than an AI model. The application is not medical advice or a clinical decision-support tool. Do not enter real patient information or use it to make healthcare decisions.
 
-- **Patient workspace:** Health and medication views, pharmacy search, and a general health assistant interface.
-- **Doctor workspace:** Appointment scheduling and patient record entry.
-- **Pharmacy workspace:** Inventory, order management, and demand-insight views.
-- **Community health workspace:** Maternal-care visit and follow-up views.
-- **Admin workspace:** Platform overview and management views.
-- Responsive layouts and English/Bengali navigation controls.
+## Workspaces
+
+| Workspace | Example features |
+| --- | --- |
+| Patient | Prescriptions, medication routines, pharmacy search, health records, and a scripted health assistant |
+| Doctor | Appointment scheduling and patient-record workflows |
+| Pharmacy | Inventory, order management, and sample demand insights |
+| Health worker | Maternal-care visit schedules and follow-ups |
+| Admin | User, pharmacy, and platform overview screens |
+
+Some interface controls support English and Bengali.
 
 ## Getting started
 
 ### Requirements
 
-- Node.js and npm
+- Node.js
+- npm
 
 ### Install and run
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Select **Sign in** to choose a workspace; no account or password is required.
+Open the local URL printed by Next.js, usually [http://localhost:3000](http://localhost:3000). Use **Sign in** to choose a demo workspace; no account or password is required.
+
+Keep the development server running in the terminal while using the app.
 
 ## Available scripts
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Start the local development server. |
+| `npm run dev` | Start the Next.js development server. |
 | `npm run lint` | Run ESLint. |
 | `npm run build` | Create a production build. |
-| `npm run start` | Start the production server after building. |
+| `npm run start` | Serve a production build. |
 
-## Workspaces
+## Routes
 
-| Route | Workspace |
+| Route | Screen |
 | --- | --- |
 | `/` | Public landing page |
-| `/signin` | Workspace selector |
+| `/signin` | Demo workspace selector |
 | `/patient/dashboard` | Patient overview |
-| `/patient/prescriptions` | Prescription interface |
-| `/patient/medications` | Medication list |
-| `/patient/pharmacies` | Pharmacy search |
+| `/patient/prescriptions` | Prescription studio |
+| `/patient/medications` | Medication schedule |
+| `/patient/pharmacies` | Pharmacy finder |
 | `/patient/assistant` | Health assistant |
 | `/patient/health` | Health records |
 | `/doctor/dashboard` | Doctor overview |
@@ -64,21 +72,25 @@ Open [http://localhost:3000](http://localhost:3000). Select **Sign in** to choos
 | `/admin/pharmacies` | Pharmacy management |
 | `/admin/analytics` | Platform analytics |
 
+## Troubleshooting
+
+If the browser shows **ERR_CONNECTION_REFUSED**, the local development server is not running or is no longer reachable. Start it again with `npm run dev` and open the URL printed in the terminal. If port 3000 is already occupied, Next.js may select another port.
+
 ## Technology
 
-- Next.js 16 with the App Router
+- Next.js 16 App Router
 - React 19 and TypeScript
 - Tailwind CSS
-- Recharts for data visualizations
-- Lucide React for icons
+- Recharts
+- Lucide React
 
 ## Project structure
 
 ```text
 src/
 ├── app/           # Routes, root layout, and global styles
-├── components/    # Workspace and shared UI components
-├── data/          # Local prototype data
+├── components/    # Workspace and shared UI
+├── data/          # Fictional prototype data
 ├── store/         # Client-side state
 └── types/         # Shared TypeScript types
 ```
