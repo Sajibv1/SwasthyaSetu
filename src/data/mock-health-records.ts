@@ -80,8 +80,8 @@ export const initialMeals = [
 ];
 
 export const orderRows = [
-  { id: "ORD-2048", customer: "Sample customer A", items: "Metformin 500 mg", total: "৳ 120", status: "New" as const },
-  { id: "ORD-2047", customer: "Sample customer B", items: "4 items", total: "৳ 1,120", status: "Preparing" as const },
-  { id: "ORD-2046", customer: "Sample customer C", items: "Paracetamol 500 mg", total: "৳ 40", status: "Ready" as const },
-  { id: "ORD-2045", customer: "Sample customer D", items: "3 items", total: "৳ 760", status: "Completed" as const },
+  { id: "ORD-2048", customer: "Nusrat Jahan", items: "Metformin 500 mg", total: "৳ 120", status: "New" as const },
+  { id: "ORD-2047", customer: "Rakib Hossain", items: "4 items", total: "৳ 1,120", status: "Preparing" as const },
+  { id: "ORD-2046", customer: "Farhana Akter", items: "Paracetamol 500 mg", total: "৳ 40", status: "Ready" as const },
+  { id: "ORD-2045", customer: "Tanvir Ahmed", items: "3 items", total: "৳ 760", status: "Completed" as const },
 ];

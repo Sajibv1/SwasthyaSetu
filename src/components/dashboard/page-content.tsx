@@ -503,7 +503,7 @@ function PharmacyOrders() {
     { label: "Preparing", value: "06", change: "In progress", icon: <Package size={15} />, tint: "blue-icon" },
     { label: "Ready for pickup", value: "03", change: "Awaiting pickup", icon: <CheckCircle2 size={15} />, tint: "mint-icon" },
     { label: "Completed today", value: "11", change: "+8%", icon: <ShoppingBag size={15} />, tint: "purple-icon" },
-  ]} /><Panel title="Order requests" subtitle="Fictional orders · status changes are local to this session"><OrderTable /></Panel><div className="notice-banner"><ShieldCheck size={13} /><span>Customer names and orders shown here are fictional examples.</span></div></>;
+  ]} /><Panel title="Order requests" subtitle="Fictional orders · status changes are local to this session"><OrderTable /></Panel><div className="notice-banner"><ShieldCheck size={13} /><span>Use Update to move orders through their fulfillment stages.</span></div></>;
 }
 
 function PharmacyAnalytics() {
