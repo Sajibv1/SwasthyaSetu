@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
+  ArrowLeft,
   Bell,
   CalendarDays,
   ChevronDown,
@@ -113,6 +114,14 @@ export function AppShell({
     if (target) router.push(target.href);
   }
 
+  function goBack() {
+    if (window.history.length > 1) {
+      router.back();
+      return;
+    }
+    router.push(roleLinks[role][0].href);
+  }
+
   return (
     <div className={`app-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}${mobileMenuOpen ? " mobile-menu-open" : ""}`}>
       <button type="button" className="sidebar-backdrop" aria-label="Close navigation menu" onClick={() => setMobileMenuOpen(false)} />
@@ -188,6 +197,7 @@ export function AppShell({
             <button className="header-icon sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(!sidebarCollapsed)}>
               {sidebarCollapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
             </button>
+            <button className="header-back" type="button" onClick={goBack}><ArrowLeft size={15} /> Back</button>
             <div className="breadcrumb"><span>{language === "bn" ? "ওয়ার্কস্পেস" : "Workspace"}</span><span> / </span><b>{translate(currentLabel)}</b></div>
           </div>
           <div className="header-actions">
