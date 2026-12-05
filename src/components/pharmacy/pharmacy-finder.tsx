@@ -26,6 +26,8 @@ const tone: Record<StockLevel, "success" | "pending" | "danger"> = {
 export function PharmacyFinder() {
   const addOrder = useDemoStore((state) => state.addOrder);
   const [query, setQuery] = useState("Metformin");
+  const [showMedicineOptions, setShowMedicineOptions] = useState(false);
+  const [filterMedicineOptions, setFilterMedicineOptions] = useState(false);
   const [category, setCategory] = useState("All");
   const [location, setLocation] = useState("All areas");
   const [availability, setAvailability] = useState("All");
@@ -42,6 +44,11 @@ export function PharmacyFinder() {
   }, [query]);
 
   const categories = ["All", ...Array.from(new Set(catalog.map((item) => item.category)))];
+  const medicineOptions = useMemo(() => {
+    if (!filterMedicineOptions || !query.trim()) return catalog;
+    const text = query.trim().toLowerCase();
+    return catalog.filter((item) => `${item.brand} ${item.generic} ${item.strength}`.toLowerCase().includes(text));
+  }, [filterMedicineOptions, query]);
 
   const rows = pharmacies.filter((pharmacy) => {
     const inArea = location === "All areas" || pharmacy.area === location;
@@ -81,7 +88,31 @@ export function PharmacyFinder() {
       <PageHeading title="Find a pharmacy" subtitle="Search sample listings by medicine, area, and availability." />
       <Panel title="Find a medicine" subtitle="Try Glycomet, Metformin, Napa, or Folic acid">
         <div className="finder-tools">
-          <SearchInput label="Search medicine by brand or generic name" value={query} onChange={setQuery} placeholder="Brand or generic name" />
+          <div className="field finder-medicine-field"><span>Medicine</span>
+            <div className="medicine-search-control">
+              <SearchInput
+                label="Search medicine by brand or generic name"
+                value={query}
+                onChange={(value) => { setQuery(value); setFilterMedicineOptions(true); setShowMedicineOptions(true); }}
+                onFocus={() => { setFilterMedicineOptions(false); setShowMedicineOptions(true); }}
+                onBlur={() => window.setTimeout(() => setShowMedicineOptions(false), 150)}
+                placeholder="Brand or generic name"
+              />
+              {showMedicineOptions && <div className="medicine-suggestions" role="list" aria-label="Medicine options">
+                {medicineOptions.length ? medicineOptions.map((item) => (
+                  <button
+                    className="medicine-suggestion"
+                    key={item.id}
+                    type="button"
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => { setQuery(item.generic); setFilterMedicineOptions(true); setShowMedicineOptions(false); }}
+                  >
+                    <span><b>{item.generic}</b><small>{item.brand} · {item.strength}</small></span><small>{item.category}</small>
+                  </button>
+                )) : <p className="medicine-suggestions-empty">No medicines match your search.</p>}
+              </div>}
+            </div>
+          </div>
           <label className="field compact-field"><span>Location</span>
             <select aria-label="Location" value={location} onChange={(event) => setLocation(event.target.value)}>{locations.map((item) => <option key={item}>{item}</option>)}</select>
           </label>
