@@ -394,17 +394,24 @@ function Medications({ reminders, onToggle }: { reminders: Reminder[]; onToggle:
 }
 
 type ChatMessage = { text: string; mine: boolean };
-const suggestedTopics = ["What is a health check-up?", "Tips for staying hydrated", "Preparing for a doctor visit"];
-const generalAnswers = [
-  "Regular check-ups can help you discuss your health questions with a qualified professional. What to include depends on your age, health history, and clinician’s advice.",
-  "Staying hydrated is important for general wellbeing. Individual needs vary, so ask a healthcare professional if you have a condition that affects fluids.",
-  "You may find it useful to bring a list of questions, current medicines, and any relevant records to your appointment. Your clinician can guide you on next steps.",
+type AssistantTopic = { prompt: string; answer: string };
+const suggestedTopics: AssistantTopic[] = [
+  { prompt: "What is a health check-up?", answer: "A routine check-up is an opportunity to discuss your health and preventive care with a qualified clinician. What it includes depends on your age, health history, and the clinician’s advice." },
+  { prompt: "Tips for staying hydrated", answer: "Regularly drinking fluids can support general wellbeing. Fluid needs vary with health, activity, and climate. Ask a healthcare professional for advice if you have a condition or take medicine that affects fluid intake." },
+  { prompt: "Preparing for a doctor visit", answer: "Consider bringing your questions, a list of current medicines, allergies, and relevant health records. Share any changes you have noticed, and ask your clinician about next steps." },
+  { prompt: "How can I support better sleep?", answer: "A consistent sleep schedule and a calm, comfortable bedtime routine may help. If sleep difficulties continue or affect your daily life, discuss them with a healthcare professional." },
+  { prompt: "What should I ask about my medicines?", answer: "You can ask what each medicine is for, how and when to take it, what to do about a missed dose, and which side effects or interactions to watch for. Do not start, stop, or change a medicine without advice from a qualified professional." },
+  { prompt: "When should I seek urgent medical care?", answer: "Seek urgent medical care for severe symptoms such as chest pain, serious difficulty breathing, sudden weakness, heavy bleeding, or loss of consciousness. This sample assistant cannot assess emergencies." },
+  { prompt: "How can I keep track of my health?", answer: "Keeping dated notes about symptoms, medicines, appointments, and measurements can help you discuss changes with your care team. A clinician can help interpret readings in the context of your health." },
 ];
-const bengaliTopics = ["স্বাস্থ্য পরীক্ষা কী?", "পানি পান করার সাধারণ পরামর্শ", "ডাক্তারের কাছে যাওয়ার প্রস্তুতি"];
-const bengaliAnswers = [
-  "নিয়মিত স্বাস্থ্য পরীক্ষা আপনার স্বাস্থ্যবিষয়ক প্রশ্নগুলো যোগ্য চিকিৎসকের সঙ্গে আলোচনা করতে সহায়তা করতে পারে। আপনার বয়স ও স্বাস্থ্য-ইতিহাস অনুযায়ী চিকিৎসকের পরামর্শ নিন।",
-  "সুস্থতার জন্য পর্যাপ্ত পানি পান করা জরুরি। ব্যক্তিভেদে পানির প্রয়োজন আলাদা হতে পারে—প্রয়োজনে স্বাস্থ্যকর্মীর পরামর্শ নিন।",
-  "অ্যাপয়েন্টমেন্টে প্রশ্নের তালিকা, চলতি ওষুধের তথ্য এবং প্রাসঙ্গিক নথি সঙ্গে রাখতে পারেন। পরবর্তী পদক্ষেপ সম্পর্কে চিকিৎসক আপনাকে নির্দেশনা দেবেন।",
+const bengaliTopics: AssistantTopic[] = [
+  { prompt: "স্বাস্থ্য পরীক্ষা কী?", answer: "নিয়মিত স্বাস্থ্য পরীক্ষা হলো যোগ্য চিকিৎসকের সঙ্গে স্বাস্থ্য ও প্রতিরোধমূলক যত্ন নিয়ে কথা বলার সুযোগ। এতে কী কী থাকবে তা আপনার বয়স, স্বাস্থ্য-ইতিহাস এবং চিকিৎসকের পরামর্শের ওপর নির্ভর করে।" },
+  { prompt: "পানি পান করার পরামর্শ", answer: "নিয়মিত পানি বা অন্যান্য তরল পান করা সাধারণ সুস্থতার জন্য সহায়ক। স্বাস্থ্য, কাজকর্ম ও আবহাওয়া অনুযায়ী প্রয়োজন ভিন্ন হতে পারে। কোনো অসুস্থতা বা ওষুধ পানির প্রয়োজন বদলালে স্বাস্থ্যকর্মীর পরামর্শ নিন।" },
+  { prompt: "ডাক্তারের কাছে যাওয়ার প্রস্তুতি", answer: "প্রশ্নের তালিকা, চলতি ওষুধ, অ্যালার্জির তথ্য এবং প্রাসঙ্গিক স্বাস্থ্য-নথি সঙ্গে রাখতে পারেন। নতুন কোনো পরিবর্তন থাকলে জানান এবং পরবর্তী পদক্ষেপ সম্পর্কে জিজ্ঞাসা করুন।" },
+  { prompt: "ভালো ঘুমের জন্য কী করতে পারি?", answer: "নিয়মিত ঘুমানোর সময় এবং শান্ত, আরামদায়ক শোবার রুটিন সহায়ক হতে পারে। ঘুমের সমস্যা চলতে থাকলে বা দৈনন্দিন জীবনে প্রভাব ফেললে স্বাস্থ্যকর্মীর সঙ্গে কথা বলুন।" },
+  { prompt: "ওষুধ সম্পর্কে কী জানতে চাইব?", answer: "প্রতিটি ওষুধের কাজ, কখন ও কীভাবে নিতে হবে, কোনো ডোজ বাদ পড়লে কী করবেন এবং পার্শ্বপ্রতিক্রিয়া বা অন্য ওষুধের সঙ্গে প্রতিক্রিয়া সম্পর্কে জিজ্ঞাসা করতে পারেন। যোগ্য স্বাস্থ্যকর্মীর পরামর্শ ছাড়া ওষুধ শুরু, বন্ধ বা পরিবর্তন করবেন না।" },
+  { prompt: "কখন জরুরি চিকিৎসা নেব?", answer: "বুকে ব্যথা, তীব্র শ্বাসকষ্ট, হঠাৎ দুর্বলতা, অতিরিক্ত রক্তপাত বা অজ্ঞান হয়ে যাওয়ার মতো গুরুতর উপসর্গে দ্রুত জরুরি চিকিৎসা নিন। এই নমুনা সহায়ক জরুরি অবস্থা মূল্যায়ন করতে পারে না।" },
+  { prompt: "স্বাস্থ্য-তথ্য কীভাবে নথিবদ্ধ রাখব?", answer: "উপসর্গ, ওষুধ, অ্যাপয়েন্টমেন্ট ও মাপজোখের তারিখসহ নোট রাখলে স্বাস্থ্যকর্মীর সঙ্গে পরিবর্তন নিয়ে আলোচনা সহজ হতে পারে। আপনার স্বাস্থ্যের প্রেক্ষাপটে মাপজোখের অর্থ চিকিৎসক বুঝিয়ে দিতে পারবেন।" },
 ];
 
 function Assistant() {
@@ -416,9 +423,11 @@ function Assistant() {
   function sendMessage(text: string) {
     const normalized = text.trim();
     if (!normalized) return;
-    const answerIndex = messages.length % generalAnswers.length;
-    const answers = bangla ? bengaliAnswers : generalAnswers;
-    setMessages((current) => [...current, { text: normalized, mine: true }, { text: answers[answerIndex], mine: false }]);
+    const topic = topics.find((item) => item.prompt.toLocaleLowerCase() === normalized.toLocaleLowerCase());
+    const answer = topic?.answer ?? (bangla
+      ? "এই নমুনা সহায়কটি কেবল তালিকাভুক্ত সাধারণ স্বাস্থ্যবিষয়ে পূর্বনির্ধারিত তথ্য দেয়। ব্যক্তিগত পরামর্শের জন্য যোগ্য স্বাস্থ্যকর্মীর সঙ্গে কথা বলুন; জরুরি উপসর্গে দ্রুত চিকিৎসা নিন।"
+      : "This sample assistant provides predefined information only for the listed general health topics. For personal guidance, speak with a qualified healthcare professional; seek urgent care for emergency symptoms.");
+    setMessages((current) => [...current, { text: normalized, mine: true }, { text: answer, mine: false }]);
     setInput("");
   }
 
@@ -426,11 +435,11 @@ function Assistant() {
     <PageHeading section="assistant" title={bangla ? "আপনার স্বাস্থ্যসঙ্গী" : undefined} subtitle={bangla ? "বাংলা বা ইংরেজিতে সাধারণ স্বাস্থ্যতথ্য জানুন।" : undefined} action={<button type="button" className="ui-button" onClick={() => { setBangla(!bangla); toast.success(`Sample language: ${bangla ? "English" : "বাংলা"}`); }}>{bangla ? "বাংলা" : "English"} <ChevronDown size={11} /></button>} />
     <div className="chat-layout">
       <section className="panel chat-panel">
-        <div className="chat-heading"><span className="assistant-avatar"><Sparkles size={16} /></span><span><b>{bangla ? "স্বাস্থ্য সহায়ক" : "SwasthyaSetu Health Assistant"}</b><small>{bangla ? "সাধারণ তথ্য · পূর্বনির্ধারিত নমুনা উত্তর" : "General information · Predefined sample responses"}</small></span><span className="status-badge"><span className="online-dot" /> Sample</span></div>
+        <div className="chat-heading"><span className="assistant-avatar"><Sparkles size={16} /></span><span><b>{bangla ? "স্বাস্থ্য তথ্য সহায়ক" : "General health information"}</b><small>{bangla ? "সাধারণ তথ্য · পূর্বনির্ধারিত নমুনা উত্তর" : "Prewritten general information · Sample responses"}</small></span><span className="status-badge"><span className="online-dot" /> Sample</span></div>
         <div className="chat-messages">{messages.map((message, index) => <div className={`message${message.mine ? " user" : ""}`} key={`${index}-${message.text}`}>{message.text}<small>{message.mine ? "You · just now" : "Health assistant · sample"}</small></div>)}</div>
         <form className="chat-composer" onSubmit={(event) => { event.preventDefault(); sendMessage(input); }}><input aria-label="Ask the health assistant" placeholder={bangla ? "সাধারণ স্বাস্থ্যবিষয়ক প্রশ্ন লিখুন..." : "Ask a general health question..."} value={input} onChange={(event) => setInput(event.target.value)} /><button className="chat-send" aria-label={bangla ? "বার্তা পাঠান" : "Send message"} type="submit"><Send size={14} /></button></form>
       </section>
-      <div className="chat-side"><Panel title={bangla ? "একটি বিষয় বেছে নিন" : "Try a topic"} subtitle={bangla ? "পূর্বনির্ধারিত নমুনা প্রশ্ন" : "Prewritten sample prompts"}><div className="topic-list">{topics.map((topic) => <button key={topic} className="topic-button" type="button" onClick={() => sendMessage(topic)}>{topic} <ArrowRight size={11} /></button>)}</div></Panel><div className="disclaimer"><b>{bangla ? "গুরুত্বপূর্ণ" : "Important"}</b><br />{bangla ? "এই সহায়ক সাধারণ স্বাস্থ্যতথ্য দেয়, রোগ নির্ণয় নয়। জরুরি উপসর্গ থাকলে দ্রুত স্বাস্থ্যসেবা নিন।" : "This assistant provides general health information, not medical diagnosis. For urgent symptoms, seek professional medical care."}</div></div>
+      <div className="chat-side"><Panel title={bangla ? "একটি বিষয় বেছে নিন" : "Try a topic"} subtitle={bangla ? "পূর্বনির্ধারিত নমুনা প্রশ্ন" : "Select a prompt for a prepared response"}><div className="topic-list">{topics.map((topic) => <button key={topic.prompt} className="topic-button" type="button" onClick={() => sendMessage(topic.prompt)}>{topic.prompt} <ArrowRight size={11} /></button>)}</div></Panel><div className="disclaimer"><b>{bangla ? "গুরুত্বপূর্ণ" : "Important"}</b><br />{bangla ? "এই সহায়ক সাধারণ স্বাস্থ্যতথ্য দেয়, রোগ নির্ণয় নয়। জরুরি উপসর্গ থাকলে দ্রুত স্বাস্থ্যসেবা নিন।" : "This assistant provides general health information, not medical diagnosis. For urgent symptoms, seek professional medical care."}</div></div>
     </div>
   </>;
 }
