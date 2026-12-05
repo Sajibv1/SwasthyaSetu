@@ -54,7 +54,6 @@ import {
   initialInventory,
   maternalVisits,
   monthlyGlucoseData,
-  orderRows,
   patients,
   pharmacies,
   previousAdherenceData,
@@ -65,7 +64,7 @@ import {
 } from "@/data/demo-data";
 import { appointments as patientAppointments } from "@/data/mock-appointments";
 import { useDemoStore } from "@/store/use-demo-store";
-import type { PatientRecord } from "@/types/domain";
+import type { DemoOrder, PatientRecord } from "@/types/domain";
 import type { LucideIcon } from "lucide-react";
 
 type Props = { role: Role; section: string };
@@ -493,17 +492,44 @@ function SalesChart() {
 }
 
 function OrderTable({ compact = false }: { compact?: boolean }) {
-  const [orders, setOrders] = useState(orderRows);
-  return <div className="table-wrap"><table className="data-table"><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody>{orders.slice(0, compact ? 3 : undefined).map((order) => <tr key={order.id}><td><span className="table-primary">{order.id}</span></td><td>{order.customer}</td><td>{order.items}</td><td>{order.total}</td><td><span className={`status-badge${order.status === "New" ? " pending" : ""}`}>{order.status}</span></td><td><button type="button" className="table-action-link" onClick={() => { setOrders((current) => current.map((item) => item.id === order.id ? { ...item, status: item.status === "Completed" ? "Completed" : item.status === "New" ? "Preparing" : item.status === "Preparing" ? "Ready" : "Completed" } : item)); toast.success("Sample order status updated."); }}>{order.status === "Completed" ? "View" : "Update"}</button></td></tr>)}</tbody></table></div>;
+  const orders = useDemoStore((state) => state.orders);
+  const advanceOrder = useDemoStore((state) => state.advanceOrder);
+
+  return <div className="table-wrap"><table className="data-table"><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody>{orders.slice(0, compact ? 3 : undefined).map((order) => <tr key={order.id}><td><span className="table-primary">{order.id}</span></td><td>{order.customer}</td><td>{order.items}</td><td>{order.total}</td><td><span className={`status-badge${order.status === "New" ? " pending" : ""}`}>{order.status}</span></td><td><button type="button" className="table-action-link" onClick={() => { advanceOrder(order.id); toast.success("Sample order status updated."); }}>{order.status === "Completed" ? "View" : "Update"}</button></td></tr>)}</tbody></table></div>;
 }
 
+const inboxOrderRows: DemoOrder[] = [
+  { id: "ORD-2049", customer: "Aminul Islam", items: "Amoxicillin 500 mg", total: "৳ 280", status: "New" },
+];
+
 function PharmacyOrders() {
-  return <><PageHeading section="orders" action={<button className="ui-button" type="button" onClick={() => toast.info("New orders are listed here as sample requests.")}><ShoppingBag size={13} /> Sample order inbox</button>} /><StatCards items={[
+  const orders = useDemoStore((state) => state.orders);
+  const addOrder = useDemoStore((state) => state.addOrder);
+  const [inboxOpen, setInboxOpen] = useState(false);
+  const availableInboxOrders = inboxOrderRows.filter((inboxOrder) => !orders.some((order) => order.id === inboxOrder.id));
+
+  return <><PageHeading section="orders" action={<button className="ui-button" type="button" onClick={() => setInboxOpen(true)}><ShoppingBag size={13} /> Sample order inbox</button>} /><StatCards items={[
     { label: "New requests", value: "04", change: "+2 today", icon: <BellRing size={15} />, tint: "peach-icon" },
     { label: "Preparing", value: "06", change: "In progress", icon: <Package size={15} />, tint: "blue-icon" },
     { label: "Ready for pickup", value: "03", change: "Awaiting pickup", icon: <CheckCircle2 size={15} />, tint: "mint-icon" },
     { label: "Completed today", value: "11", change: "+8%", icon: <ShoppingBag size={15} />, tint: "purple-icon" },
-  ]} /><Panel title="Order requests" subtitle="Fictional orders · status changes are local to this session"><OrderTable /></Panel><div className="notice-banner"><ShieldCheck size={13} /><span>Use Update to move orders through their fulfillment stages.</span></div></>;
+  ]} /><Panel title="Order requests" subtitle="Fictional orders · status changes are local to this session"><OrderTable /></Panel><div className="notice-banner"><ShieldCheck size={13} /><span>Use Update to move orders through their fulfillment stages.</span></div>
+    {inboxOpen && <Modal title="Sample order inbox" description="Review incoming sample requests and add them to order requests." onClose={() => setInboxOpen(false)}>
+      {availableInboxOrders.length ? <div className="table-wrap"><table className="data-table"><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Action</th></tr></thead><tbody>
+        {availableInboxOrders.map((order) => <tr key={order.id}>
+          <td><span className="table-primary">{order.id}</span></td>
+          <td>{order.customer}</td>
+          <td>{order.items}</td>
+          <td>{order.total}</td>
+          <td><button className="table-action-link" type="button" onClick={() => {
+            addOrder(order);
+            toast.success("Sample request added to order requests.");
+          }}>Add to orders</button></td>
+        </tr>)}
+      </tbody></table></div> : <div className="empty-state"><b>No new sample requests</b><p>All inbox requests have been added to order requests.</p></div>}
+      <div className="modal-actions"><button className="ui-button primary" type="button" onClick={() => setInboxOpen(false)}>Close inbox</button></div>
+    </Modal>}
+  </>;
 }
 
 function PharmacyAnalytics() {
