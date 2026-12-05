@@ -507,7 +507,28 @@ function PharmacyOrders() {
 }
 
 function PharmacyAnalytics() {
-  return <><PageHeading section="analytics" /><div className="notice-banner warning"><Sparkles size={13} /><span>These analytics use fictional sample data and do not represent actual demand or sales.</span></div><div className="content-grid"><SalesChart /><Panel title="Sample order volume" subtitle="Fictional orders per day"><div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={salesData} margin={{ top: 12, right: 6, bottom: 0, left: -14 }}><CartesianGrid stroke="#f0f3f1" vertical={false} /><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#86928b", fontSize: 12 }} /><YAxis tickLine={false} axisLine={false} tick={{ fill: "#8f9a94", fontSize: 12 }} /><Tooltip contentStyle={{ border: "1px solid #e8eeea", borderRadius: 8, fontSize: 13 }} /><Bar dataKey="orders" name="Orders" fill="#80b5d4" radius={[4, 4, 0, 0]} maxBarSize={25} /></BarChart></ResponsiveContainer></div></Panel></div><div className="content-grid equal"><Panel title="Sample demand snapshot" subtitle="Relative search interest · illustration"><div className="demand-list">{[["Pain relief", "High", "78%"], ["Diabetes care", "Steady", "62%"], ["Allergy care", "Growing", "48%"], ["Digestive health", "Steady", "41%"]].map(([name, status, value]) => <div className="demand-row" key={name}><span><b>{name}</b><small>{status} sample interest</small></span><div className="demand-bar"><i style={{ width: value }} /></div><strong>{value}</strong></div>)}</div></Panel><Panel title="Illustrative inventory insight" subtitle="AI-style sample card"><div className="notice-banner warning"><Sparkles size={14} /><span>“Amoxicillin stock may require review based on sample demand trends.”<br /><br />Sample only—not a real forecast. Consult your own records before making inventory decisions.</span></div></Panel></div></>;
+  return <>
+    <PageHeading section="analytics" />
+    <div className="content-grid">
+      <SalesChart />
+      <Panel title="Sample order volume" subtitle="Fictional orders per day">
+        <div className="chart-wrap">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={salesData} margin={{ top: 12, right: 6, bottom: 0, left: -14 }}>
+              <CartesianGrid stroke="#f0f3f1" vertical={false} />
+              <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#86928b", fontSize: 12 }} />
+              <YAxis tickLine={false} axisLine={false} tick={{ fill: "#8f9a94", fontSize: 12 }} />
+              <Tooltip contentStyle={{ border: "1px solid #e8eeea", borderRadius: 8, fontSize: 13 }} />
+              <Bar dataKey="orders" name="Orders" fill="#80b5d4" radius={[4, 4, 0, 0]} maxBarSize={25} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </Panel>
+    </div>
+    <Panel title="Sample demand snapshot" subtitle="Relative search interest · illustration">
+      <div className="demand-list">{[["Pain relief", "High", "78%"], ["Diabetes care", "Steady", "62%"], ["Allergy care", "Growing", "48%"], ["Digestive health", "Steady", "41%"]].map(([name, status, value]) => <div className="demand-row" key={name}><span><b>{name}</b><small>{status} sample interest</small></span><div className="demand-bar"><i style={{ width: value }} /></div><strong>{value}</strong></div>)}</div>
+    </Panel>
+  </>;
 }
 
 function DoctorDashboard() {
