@@ -70,6 +70,7 @@ import type { LucideIcon } from "lucide-react";
 type Props = { role: Role; section: string };
 type Reminder = { name: string; detail: string; time: string; done: boolean };
 type Medicine = { name: string; strength: string; dosage: string; frequency: string; duration: string; instructions: string };
+type SamplePrescription = { date: string; medicine: Medicine };
 
 const demoMedicine: Medicine = {
   name: "Metformin",
@@ -79,6 +80,43 @@ const demoMedicine: Medicine = {
   duration: "30 days",
   instructions: "After breakfast and dinner",
 };
+
+const samplePrescriptions: [SamplePrescription, ...SamplePrescription[]] = [
+  { date: "12 May 2025", medicine: demoMedicine },
+  {
+    date: "29 Apr 2025",
+    medicine: {
+      name: "Vitamin D3",
+      strength: "1000 IU",
+      dosage: "1 tablet",
+      frequency: "Once daily",
+      duration: "14 days",
+      instructions: "After breakfast",
+    },
+  },
+  {
+    date: "18 Apr 2025",
+    medicine: {
+      name: "Omeprazole",
+      strength: "20 mg",
+      dosage: "1 capsule",
+      frequency: "Once daily",
+      duration: "21 days",
+      instructions: "Before breakfast",
+    },
+  },
+  {
+    date: "02 Apr 2025",
+    medicine: {
+      name: "Paracetamol",
+      strength: "500 mg",
+      dosage: "1 tablet",
+      frequency: "As directed",
+      duration: "As prescribed",
+      instructions: "Follow clinician instructions",
+    },
+  },
+];
 
 const initialReminders: Reminder[] = [
   { name: "Vitamin D3", detail: "1 tablet · After breakfast", time: "08:00 AM", done: true },
@@ -206,37 +244,69 @@ function PatientDashboard({ reminders, onToggle }: { reminders: Reminder[]; onTo
 }
 
 function PrescriptionStudio() {
-  const [status, setStatus] = useState<"empty" | "processing" | "ready">("empty");
+  const [status, setStatus] = useState<"empty" | "processing" | "ready" | "preview">("empty");
   const [image, setImage] = useState<string | null>(null);
   const [fileName, setFileName] = useState("");
   const [dragging, setDragging] = useState(false);
   const [medicine, setMedicine] = useState<Medicine>(demoMedicine);
+  const [selectedSample, setSelectedSample] = useState<SamplePrescription | null>(null);
   const [confirmed, setConfirmed] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
+  const sampleIndex = useRef(0);
+  const processingTimer = useRef<number | null>(null);
+  const imageReader = useRef<FileReader | null>(null);
+
+  useEffect(() => () => {
+    if (processingTimer.current !== null) window.clearTimeout(processingTimer.current);
+    if (imageReader.current?.readyState === FileReader.LOADING) imageReader.current.abort();
+  }, []);
 
   function processFile(file?: File) {
+    if (file && !file.type.startsWith("image/") && file.type !== "application/pdf") {
+      toast.error("Choose an image or PDF file to preview.");
+      return;
+    }
+
     setConfirmed(false);
+    if (processingTimer.current !== null) {
+      window.clearTimeout(processingTimer.current);
+      processingTimer.current = null;
+    }
+    if (imageReader.current?.readyState === FileReader.LOADING) imageReader.current.abort();
+    imageReader.current = null;
+
     if (file) {
-      if (!file.type.startsWith("image/") && file.type !== "application/pdf") {
-        toast.error("Choose an image or PDF file to preview.");
-        return;
-      }
+      setSelectedSample(null);
       setFileName(file.name);
+      setImage(null);
       if (file.type.startsWith("image/")) {
         const reader = new FileReader();
-        reader.onload = () => setImage(typeof reader.result === "string" ? reader.result : null);
-        reader.onerror = () => toast.error("This file could not be previewed.");
+        imageReader.current = reader;
+        reader.onload = () => {
+          if (imageReader.current !== reader) return;
+          imageReader.current = null;
+          setImage(typeof reader.result === "string" ? reader.result : null);
+        };
+        reader.onerror = () => {
+          if (imageReader.current !== reader) return;
+          imageReader.current = null;
+          toast.error("This file could not be previewed.");
+        };
         reader.readAsDataURL(file);
-      } else {
-        setImage(null);
       }
-    } else {
-      setFileName("Sample prescription preview");
-      setImage(null);
+      setStatus("preview");
+      return;
     }
+
+    const sample = samplePrescriptions[sampleIndex.current];
+    sampleIndex.current = (sampleIndex.current + 1) % samplePrescriptions.length;
+    setSelectedSample(sample);
+    setMedicine({ ...sample.medicine });
+    setFileName("Sample prescription preview");
+    setImage(null);
     setStatus("processing");
-    window.setTimeout(() => {
-      setMedicine(demoMedicine);
+    processingTimer.current = window.setTimeout(() => {
+      processingTimer.current = null;
       setStatus("ready");
     }, 1400);
   }
@@ -252,8 +322,10 @@ function PrescriptionStudio() {
     <div className="scanner-layout">
       <section className="upload-panel">
         <h2>Upload a prescription</h2><p>Choose an image or use our sample to explore the review flow.</p>
-        {image ? <Image className="uploaded-preview" src={image} alt={`Preview of ${fileName}`} width={480} height={260} unoptimized /> : fileName ? (
-          <div className="demo-document"><div className="demo-document-top"><span>{fileName.includes("Sample") ? "SAMPLE CLINIC · DHAKA" : fileName}</span><FileImage size={13} /></div><h3>Prescription preview</h3><p>Patient: <span className="demo-scribble">Samira Rahman</span><br />Date: 12 May 2025</p><p className="demo-scribble">Metformin 500 mg — 1 tab, twice daily<br />Take after meals · 30 days</p></div>
+        {selectedSample ? (
+          <div className="demo-document"><div className="demo-document-top"><span>SAMPLE PRESCRIPTION · PREVIEW</span><FileImage size={13} /></div><h3>Prescription preview</h3><p>Patient: Sample patient<br />Date: {selectedSample.date}</p><p className="demo-scribble">{medicine.name} {medicine.strength} — {medicine.dosage}, {medicine.frequency}<br />{medicine.instructions} · {medicine.duration}</p></div>
+        ) : image ? <Image className="uploaded-preview" src={image} alt={`Preview of ${fileName}`} width={480} height={260} unoptimized /> : fileName ? (
+          <div className="demo-document"><div className="demo-document-top"><span>{fileName}</span><FileImage size={13} /></div><h3>File selected</h3><p>Prescription details are not extracted.</p></div>
         ) : (
           <div className={`upload-zone${dragging ? " dragging" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); processFile(event.dataTransfer.files[0]); }}>
             <span className="upload-icon"><Upload size={18} /></span><strong>Drop your file here</strong><small>or choose from your device · JPG, PNG, PDF</small>
@@ -262,12 +334,13 @@ function PrescriptionStudio() {
         )}
         <input ref={fileInput} type="file" accept="image/*,application/pdf" hidden onChange={handleFileChange} />
         <button type="button" className="sample-button" onClick={() => processFile()}><Sparkles size={13} /> Try a sample prescription</button>
-        <div className="prescription-note"><ShieldCheck size={13} /><span>Files are previewed locally; prescription details are not interpreted or sent to a server.</span></div>
+        <div className="prescription-note"><ShieldCheck size={13} /><span>Files stay local; images are previewed and prescription details are not interpreted or sent to a server.</span></div>
       </section>
       <section className="scan-result">
-        <div className="scan-result-header"><div><h2>Review extracted details</h2><p>Confirm each field before adding to your medicine list.</p></div>{status === "ready" && <span className="scan-status"><BadgeCheck size={11} /> Simulated result</span>}</div>
+        <div className="scan-result-header"><div><h2>Review details</h2><p>Editable sample fields are available with the sample prescription.</p></div>{status === "ready" && <span className="scan-status"><BadgeCheck size={11} /> Sample preview</span>}</div>
         {status === "empty" && <div className="empty-state"><span className="upload-icon"><FileText size={18} /></span><b>Your review appears here</b><p>Try the sample prescription to see editable, clearly labeled sample details.</p></div>}
-        {status === "processing" && <div className="processing-state"><span className="processing-spinner" /><b>Preparing your sample review…</b><p>Showing how a review flow could look. No AI or prescription analysis is happening.</p></div>}
+        {status === "processing" && <div className="processing-state"><span className="processing-spinner" /><b>Preparing prescription preview…</b><p>Showing how a review flow could look. No AI or prescription analysis is happening.</p></div>}
+        {status === "preview" && <div className="empty-state"><span className="upload-icon"><FileText size={18} /></span><b>File preview only</b><p>Prescription details are not extracted. Try a sample prescription to explore the editable review interface.</p></div>}
         {status === "ready" && <><div className="medicine-fields">
           {([
             ["name", "Medicine name", "Metformin", false],
