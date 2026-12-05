@@ -852,7 +852,7 @@ function DoctorAppointments() {
 
 function MaternalDashboard() {
   const [visited, setVisited] = useState<string[]>([]);
-  return <><PageHeading section="maternal" action={<button className="ui-button primary" type="button" onClick={() => toast.info("Pregnancy profiles are not available yet.")}><Plus size={13} /> Add profile</button>} /><div className="notice-banner warning"><ShieldCheck size={13} /><span>Fictional maternal care examples only. This dashboard does not produce diagnoses, alerts, or clinical risk predictions.</span></div><StatCards items={[
+  return <><PageHeading section="maternal" action={<button className="ui-button primary" type="button" onClick={() => toast.info("Pregnancy profiles are not available yet.")}><Plus size={13} /> Add profile</button>} /><StatCards items={[
     { label: "Sample pregnancy profiles", value: "18", change: "+2 this month", icon: <UsersRound size={15} />, tint: "mint-icon" },
     { label: "Visits scheduled", value: "06", change: "This week", icon: <CalendarDays size={15} />, tint: "blue-icon" },
     { label: "Follow-ups due", value: "03", change: "Review schedule", icon: <BellRing size={15} />, tint: "peach-icon", warning: true },
