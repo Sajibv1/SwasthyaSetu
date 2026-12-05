@@ -399,7 +399,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .admin-roles b { color: #2e4034; font-size: var(--fs-ui); }
 .admin-roles button { border: 0; color: #187f5f; background: transparent; font-size: var(--fs-sm); font-weight: 600; cursor: pointer; }
 
-.insight-banner { margin-top: 14px; }
 .pharmacy-logo.green { color: #268363; background: #eaf5ee; }
 .pharmacy-logo.blue { color: #4b83b9; background: #eaf2fa; }
 .pharmacy-logo.peach { color: #c7834c; background: #fbf0e5; }
@@ -419,7 +418,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .notice-banner svg { flex-shrink: 0; margin-top: 2px; color: #438c69; }
 .notice-banner.warning { color: #7b6645; border-color: #f0e5d2; background: #fffaf1; }
 .notice-banner.warning svg { color: #c39354; }
-.page-content > .notice-banner:not(.scanner-disclaimer):not(.insight-banner) { margin: 0 0 16px; }
+.page-content > .notice-banner:not(.scanner-disclaimer) { margin: 0 0 16px; }
 .page-content > .panel + .notice-banner { margin: 16px 0 0; }
 
 /* Modals */

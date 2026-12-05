@@ -479,7 +479,6 @@ function PharmacyDashboard({ inventory }: { inventory: InventoryItem[] }) {
       <div className="schedule-list">{inventory.filter((item) => item.stock <= item.reorder).slice(0, 3).map((item) => <div className="schedule-item" key={item.name}><span className="schedule-indicator amber"><Package size={12} /></span><span className="schedule-copy"><b>{item.name}</b><small>{item.stock} in stock · {item.reorder} reorder threshold</small></span><span className="status-badge pending">Low</span></div>)}</div>
     </Panel></div>
     <Panel title="Recent sample orders" subtitle="Fictional requests · no real customer data" action={<Link href="/pharmacy/orders" className="panel-link">Manage orders <ArrowRight size={12} /></Link>}><OrderTable compact /></Panel>
-    <div className="notice-banner warning insight-banner"><Sparkles size={13} /><span><b>Sample inventory insight:</b> Amoxicillin stock may need review based on fictional sample demand trends. This is not an actual prediction.</span></div>
   </>;
 }
 
