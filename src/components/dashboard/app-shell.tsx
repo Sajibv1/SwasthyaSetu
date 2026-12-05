@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Activity,
   ArrowLeft,
@@ -89,9 +89,11 @@ export function AppShell({
   const [query, setQuery] = useState("");
   const [showSearch, setShowSearch] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showWorkspaceMenu, setShowWorkspaceMenu] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [language, setLanguage] = useState<"en" | "bn">("en");
+  const workspaceSwitcherRef = useRef<HTMLDivElement>(null);
   const currentLabel = roleLinks[role].find((item) => item.href === pathname)?.label ?? section;
   const translate = (label: string) => language === "bn" ? bengaliLabels[label] ?? label : label;
   const searchResults = useMemo(
@@ -109,7 +111,27 @@ export function AppShell({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileMenuOpen]);
 
+  useEffect(() => {
+    if (!showWorkspaceMenu) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !workspaceSwitcherRef.current?.contains(event.target)) {
+        setShowWorkspaceMenu(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowWorkspaceMenu(false);
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showWorkspaceMenu]);
+
   function switchRole(nextRole: string) {
+    setShowWorkspaceMenu(false);
+    if (nextRole === role) return;
     const target = roleLinks[nextRole as Role]?.[0];
     if (target) router.push(target.href);
   }
@@ -231,9 +253,39 @@ export function AppShell({
               </button>
               {showNotifications && <div className="notification-popover"><b>Notifications</b><p><span className="notification-dot" />Your 12:30 PM medication reminder is coming up.</p><p><span className="notification-dot blue" />You have an upcoming care visit this week.</p></div>}
             </div>
-            <select className="role-switch" aria-label="Switch workspace" value={role} onChange={(event) => switchRole(event.target.value)}>
-              {Object.entries(roleNames).map(([value, label]) => <option value={value} key={value}>{translate(label)} {language === "bn" ? "ভিউ" : "view"}</option>)}
-            </select>
+            <div
+              className="workspace-switcher"
+              ref={workspaceSwitcherRef}
+              onBlur={(event) => {
+                if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setShowWorkspaceMenu(false);
+              }}
+            >
+              <button
+                className="role-switch"
+                type="button"
+                aria-label="Switch workspace"
+                aria-haspopup="true"
+                aria-expanded={showWorkspaceMenu}
+                aria-controls="workspace-switcher-menu"
+                onClick={() => setShowWorkspaceMenu((open) => !open)}
+              >
+                <span>{translate(roleNames[role])} {language === "bn" ? "ভিউ" : "view"}</span>
+                <ChevronDown size={11} aria-hidden="true" />
+              </button>
+              {showWorkspaceMenu && <div className="workspace-menu" id="workspace-switcher-menu" role="group" aria-label="Choose a workspace">
+                {Object.entries(roleNames).map(([value, label]) => (
+                  <button
+                    className="workspace-option"
+                    type="button"
+                    aria-pressed={value === role}
+                    key={value}
+                    onClick={() => switchRole(value)}
+                  >
+                    {translate(label)} {language === "bn" ? "ভিউ" : "view"}
+                  </button>
+                ))}
+              </div>}
+            </div>
           </div>
         </header>
         {children}
