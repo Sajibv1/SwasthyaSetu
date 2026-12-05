@@ -266,6 +266,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .inline-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: #46554c; background: transparent; font-size: var(--fs-ui); }
 .inline-search input::placeholder { color: #96a09a; }
 .pharmacy-filters { margin-top: 10px; }
+.finder-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); align-items: end; gap: 12px; margin-bottom: 16px; }
+.finder-tools .compact-field { min-width: 0; gap: 8px; }
+.finder-tools .compact-field > span { color: #5c6961; font-size: var(--fs-sm); font-weight: 600; line-height: 1.4; }
+.finder-tools .compact-field select { min-width: 0; }
 
 .pharmacy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .pharmacy-card { padding: 16px; border: 1px solid #e9eeeb; border-radius: 9px; background: white; transition: .15s ease; }
@@ -581,6 +585,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
   .hero-bottom-note { position: static; grid-column: 1 / -1; margin-top: 8px; }
   .feature-grid, .medicine-fields, .business-points, .role-choice { grid-template-columns: 1fr; }
+  .finder-tools { grid-template-columns: 1fr; }
   .feature-card { min-height: 0; }
   .app-header .search-box { display: none; }
   .drawer-search { display: flex; }

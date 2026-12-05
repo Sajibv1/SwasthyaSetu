@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertCircle, Clock3, MapPin, Phone, Star, Store } from "lucide-react";
+import { Clock3, MapPin, Phone, Star, Store } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeading, Panel } from "@/components/dashboard/widgets";
 import { Button } from "@/components/ui/button";
@@ -29,6 +29,8 @@ export function PharmacyFinder() {
   const [category, setCategory] = useState("All");
   const [location, setLocation] = useState("All areas");
   const [availability, setAvailability] = useState("All");
+  const [opening, setOpening] = useState("All pharmacies");
+  const [sortBy, setSortBy] = useState("Recommended");
   const [selected, setSelected] = useState<string[]>([]);
   const [detail, setDetail] = useState<Pharmacy | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -47,8 +49,9 @@ export function PharmacyFinder() {
     const categoryOk = !match || category === "All" || match.category === category;
     const stockOk = availability === "All" || !match || listing?.stock === availability;
     const textOk = !query.trim() || Boolean(match) || pharmacy.name.toLowerCase().includes(query.toLowerCase());
-    return inArea && categoryOk && stockOk && textOk;
-  });
+    const openingOk = opening === "All pharmacies" || pharmacy.open;
+    return inArea && categoryOk && stockOk && textOk && openingOk;
+  }).sort((a, b) => sortBy === "Closest" ? parseFloat(a.distance) - parseFloat(b.distance) : 0);
 
   function toggle(id: string) {
     setSelected((current) => {
@@ -75,17 +78,18 @@ export function PharmacyFinder() {
 
   return (
     <>
-      <PageHeading title="Smart pharmacy network" subtitle="Search sample listings by brand or generic name. Inventory is not live." />
-      <div className="notice-banner warning"><AlertCircle size={13} /><span>Prices, distances, hours, and stock badges are fictional sample data. Nothing here is a verified or live inventory.</span></div>
+      <PageHeading title="Find a pharmacy" subtitle="Search sample listings by medicine, area, and availability." />
       <Panel title="Find a medicine" subtitle="Try Glycomet, Metformin, Napa, or Folic acid">
         <div className="finder-tools">
           <SearchInput label="Search medicine by brand or generic name" value={query} onChange={setQuery} placeholder="Brand or generic name" />
-          <label className="field compact-field">Location
+          <label className="field compact-field"><span>Location</span>
             <select aria-label="Location" value={location} onChange={(event) => setLocation(event.target.value)}>{locations.map((item) => <option key={item}>{item}</option>)}</select>
           </label>
         </div>
         <FilterChips options={categories} value={category} onChange={setCategory} />
         <FilterChips options={["All", "In stock", "Limited", "Out of stock"]} value={availability} onChange={setAvailability} />
+        <FilterChips options={["All pharmacies", "Open now"]} value={opening} onChange={setOpening} />
+        <FilterChips options={["Recommended", "Closest"]} value={sortBy} onChange={setSortBy} />
         {match ? <p className="match-line">Showing sample results for <b>{match.brand}</b> · {match.generic} {match.strength}</p> : <p className="match-line">No catalog match. Pharmacy names can still be searched.</p>}
         <div className="pharmacy-grid">
           {rows.map((pharmacy) => {

@@ -29,7 +29,6 @@ import {
   ShieldCheck,
   ShoppingBag,
   Sparkles,
-  Star,
   Stethoscope,
   Store,
   Upload,
@@ -63,6 +62,7 @@ import {
   type Role,
 } from "@/data/demo-data";
 import { appointments as patientAppointments } from "@/data/mock-appointments";
+import { PharmacyFinder } from "@/components/pharmacy/pharmacy-finder";
 import { useDemoStore } from "@/store/use-demo-store";
 import type { DemoOrder, PatientRecord } from "@/types/domain";
 import type { LucideIcon } from "lucide-react";
@@ -390,44 +390,6 @@ function Medications({ reminders, onToggle }: { reminders: Reminder[]; onToggle:
     </Panel><Panel title="My medicines" subtitle="Prescription details · sample information">
       <div className="medicine-list">{[["Metformin 500 mg", "1 tablet · Twice daily", "8 days remaining"], ["Vitamin D3 1000 IU", "1 tablet · Once daily", "12 days remaining"], ["Omeprazole 20 mg", "1 capsule · Once daily", "21 days remaining"]].map(([name, detail, remaining]) => <div className="medicine-card" key={name}><span className="medicine-card-icon"><Pill size={15} /></span><span className="medicine-card-copy"><b>{name}</b><small>{detail}</small></span><span className="medicine-card-time">{remaining}</span></div>)}</div>
     </Panel></div>
-  </>;
-}
-
-function getPharmacyAvailability(pharmacy: (typeof pharmacies)[number]) {
-  const inStockCount = pharmacy.stock.filter((item) => item.stock === "In stock").length;
-  if (inStockCount === pharmacy.stock.length && inStockCount > 0) return "Sample stock available";
-  if (inStockCount > 0 || pharmacy.stock.some((item) => item.stock === "Limited")) return "Limited sample stock";
-  return "Out of stock";
-}
-
-function Pharmacies() {
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("All");
-  const [selected, setSelected] = useState<string | null>(null);
-  const filters = ["All", "Open now", "Available", "Closest"];
-  const filtered = pharmacies.filter((pharmacy) => {
-    const availability = getPharmacyAvailability(pharmacy);
-    const matchesText = `${pharmacy.name} ${pharmacy.area}`.toLowerCase().includes(query.toLowerCase());
-    const matchesFilter = filter === "All" || (filter === "Open now" && pharmacy.open) || (filter === "Available" && !availability.includes("Limited") && availability !== "Out of stock") || filter === "Closest";
-    return matchesText && matchesFilter;
-  }).sort((a, b) => filter === "Closest" ? parseFloat(a.distance) - parseFloat(b.distance) : 0);
-
-  return <>
-    <PageHeading section="pharmacies" action={<button className="ui-button" type="button" onClick={() => toast.info("Showing sample pharmacies around Dhanmondi, Dhaka.")}><MapPin size={13} /> Dhanmondi, Dhaka <ChevronDown size={11} /></button>} />
-    <Panel title="Explore local pharmacies" subtitle="Search by pharmacy name or neighborhood">
-      <label className="inline-search"><Search size={13} /><input aria-label="Search pharmacies" placeholder="Search pharmacy or area..." value={query} onChange={(event) => setQuery(event.target.value)} /></label>
-      <div className="filter-row pharmacy-filters">{filters.map((item) => <button key={item} type="button" onClick={() => setFilter(item)} className={`filter-chip${filter === item ? " selected" : ""}`}>{item}</button>)}</div>
-      <div className="pharmacy-grid">{filtered.map((pharmacy) => <article className="pharmacy-card" key={pharmacy.name}>
-        <div className="pharmacy-title"><span className={`pharmacy-logo ${pharmacy.tint}`}><Store size={16} /></span><span><h3>{pharmacy.name}</h3><p>{pharmacy.area}</p></span><span className={`status-badge${pharmacy.open ? "" : " pending"}`}>{pharmacy.open ? "Open" : "Closed"}</span></div>
-        <div className="pharmacy-meta"><span><MapPin size={11} /> {pharmacy.distance}</span><span><Star size={11} /> {pharmacy.rating} sample</span></div>
-        <div className="inventory-availability"><span>{getPharmacyAvailability(pharmacy)}</span><button type="button" className="ui-button" onClick={() => setSelected(pharmacy.name)}>View pharmacy</button></div>
-      </article>)}</div>
-      {!filtered.length && <div className="empty-state"><b>No sample pharmacies match</b><p>Try a different name or area.</p></div>}
-    </Panel>
-    {selected && <Modal title={selected} description="Fictional pharmacy listing · Sample information" onClose={() => setSelected(null)}>
-      <div className="pharmacy-modal-info"><div className="notice-banner warning"><AlertCircle size={13} /><span>Availability is sample information and has not been verified.</span></div><div className="pharmacy-meta"><span><MapPin size={12} /> Dhanmondi, Dhaka</span><span><Clock3 size={12} /> Sample hours: 9 AM–10 PM</span></div><div className="field"><label htmlFor="medicine-search">Medicine to request</label><input id="medicine-search" placeholder="e.g. Metformin 500 mg" /></div></div>
-      <div className="modal-actions"><button type="button" className="ui-button" onClick={() => setSelected(null)}>Cancel</button><button type="button" className="ui-button primary" onClick={() => { setSelected(null); toast.success("Sample request placed. No order was sent."); }}>Request medicine</button></div>
-    </Modal>}
   </>;
 }
 
@@ -929,7 +891,7 @@ export function PageContent({ role, section }: Props) {
   if (role === "patient") {
     if (section === "prescriptions") return <main className="page-content"><PrescriptionStudio /></main>;
     if (section === "medications") return <main className="page-content"><Medications reminders={reminders} onToggle={toggleReminder} /></main>;
-    if (section === "pharmacies") return <main className="page-content"><Pharmacies /></main>;
+    if (section === "pharmacies") return <main className="page-content"><PharmacyFinder /></main>;
     if (section === "assistant") return <main className="page-content"><Assistant /></main>;
     if (section === "health") return <main className="page-content"><HealthRecords /></main>;
     return <main className="page-content"><PatientDashboard reminders={reminders} onToggle={toggleReminder} /></main>;
