@@ -65,6 +65,7 @@ import {
 } from "@/data/demo-data";
 import { appointments as patientAppointments } from "@/data/mock-appointments";
 import { useDemoStore } from "@/store/use-demo-store";
+import type { PatientRecord } from "@/types/domain";
 import type { LucideIcon } from "lucide-react";
 
 type Props = { role: Role; section: string };
@@ -539,20 +540,14 @@ function PatientTable() {
   </>;
 }
 
-type DoctorPatientRecord = {
-  id: string;
-  name: string;
-  age: string;
-  condition: string;
-  nextVisit: string;
-  consentStatus: "Confirmed" | "Pending" | "Not recorded";
-  notes: string;
-};
-
-type PatientRecordDraft = Omit<DoctorPatientRecord, "id" | "nextVisit"> & {
+type PatientRecordDraft = Omit<PatientRecord, "id" | "nextVisit" | "status"> & {
   visitDate: string;
   visitTime: string;
 };
+
+function formatPatientAge(age: string) {
+  return age === "Not recorded" || age.endsWith(" years") ? age : `${age} years`;
+}
 
 function createPatientRecordDraft(): PatientRecordDraft {
   return {
@@ -567,10 +562,11 @@ function createPatientRecordDraft(): PatientRecordDraft {
 }
 
 function DoctorPatients() {
-  const [records, setRecords] = useState<DoctorPatientRecord[]>([]);
+  const records = useDemoStore((state) => state.patientRecords);
+  const addPatientRecord = useDemoStore((state) => state.addPatientRecord);
   const [draft, setDraft] = useState<PatientRecordDraft>(createPatientRecordDraft);
   const [showAdd, setShowAdd] = useState(false);
-  const [selectedRecord, setSelectedRecord] = useState<DoctorPatientRecord | null>(null);
+  const [selectedRecord, setSelectedRecord] = useState<PatientRecord | null>(null);
 
   function addPatient(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -587,27 +583,28 @@ function DoctorPatients() {
       notes: draft.notes.trim(),
     };
 
-    setRecords((current) => [...current, record]);
+    addPatientRecord(record);
     setShowAdd(false);
     setDraft(createPatientRecordDraft());
-    toast.success("Patient record added to this page.");
+    toast.success("Patient record added.");
   }
 
   return <>
     <PageHeading section="patients" action={<button className="ui-button primary" type="button" onClick={() => { setDraft(createPatientRecordDraft()); setShowAdd(true); }}><Plus size={13} /> Add patient</button>} />
     <Panel title="Patient records">
-      {records.length ? <div className="table-wrap"><table className="data-table"><thead><tr><th>Patient</th><th>Age</th><th>Care context</th><th>Next visit</th><th>Consent</th><th>Action</th></tr></thead><tbody>
+      {records.length ? <div className="table-wrap"><table className="data-table"><thead><tr><th>Patient</th><th>Age</th><th>Care context</th><th>Visit / next visit</th><th>Consent</th><th>Visit status</th><th>Action</th></tr></thead><tbody>
         {records.map((record) => <tr key={record.id}>
           <td><span className="table-primary">{record.name}</span></td>
-          <td>{record.age} years</td>
+          <td>{formatPatientAge(record.age)}</td>
           <td>{record.condition}</td>
           <td>{record.nextVisit}</td>
           <td><span className={`status-badge${record.consentStatus === "Confirmed" ? "" : " neutral"}`}>{record.consentStatus}</span></td>
+          <td><span className={`status-badge${record.status === "Completed" ? "" : " neutral"}`}>{record.status ?? "On file"}</span></td>
           <td><button className="table-action-link" type="button" onClick={() => setSelectedRecord(record)}>View record</button></td>
         </tr>)}
       </tbody></table></div> : <div className="empty-state"><b>No patient records yet</b><p>Add a patient to get started.</p></div>}
     </Panel>
-    {showAdd && <Modal title="Add patient record" description="This entry stays only while this page is open. It is not saved to a clinic system." onClose={() => setShowAdd(false)}>
+    {showAdd && <Modal title="Add patient record" description="This entry stays in the current browser session. It is not saved to a clinic system." onClose={() => setShowAdd(false)}>
       <form className="modal-form" onSubmit={addPatient}>
         <div className="field"><label htmlFor="patient-record-name">Patient name</label><input id="patient-record-name" value={draft.name} onChange={(event) => setDraft((current) => ({ ...current, name: event.target.value }))} autoComplete="off" maxLength={120} required /></div>
         <div className="field"><label htmlFor="patient-record-age">Age</label><input id="patient-record-age" type="number" min="0" max="130" value={draft.age} onChange={(event) => setDraft((current) => ({ ...current, age: event.target.value }))} required /></div>
@@ -624,8 +621,8 @@ function DoctorPatients() {
         <div className="modal-actions"><button className="ui-button" type="button" onClick={() => setShowAdd(false)}>Cancel</button><button className="ui-button primary" type="submit">Add patient</button></div>
       </form>
     </Modal>}
-    {selectedRecord && <Modal title={selectedRecord.name} description={`Patient record · ${selectedRecord.age} years`} onClose={() => setSelectedRecord(null)}>
-      <div className="patient-detail"><div><b>Care context</b><span>{selectedRecord.condition}</span></div><div><b>Next visit</b><span>{selectedRecord.nextVisit}</span></div><div><b>Consent status</b><span>{selectedRecord.consentStatus}</span></div><div><b>Visit note</b><span>{selectedRecord.notes || "No note recorded."}</span></div></div>
+    {selectedRecord && <Modal title={selectedRecord.name} description={`Patient record · ${formatPatientAge(selectedRecord.age)}`} onClose={() => setSelectedRecord(null)}>
+      <div className="patient-detail"><div><b>Care context</b><span>{selectedRecord.condition}</span></div><div><b>Visit / next visit</b><span>{selectedRecord.nextVisit}</span></div><div><b>Consent status</b><span>{selectedRecord.consentStatus}</span></div><div><b>Visit status</b><span>{selectedRecord.status ?? "On file"}</span></div><div><b>Visit note</b><span>{selectedRecord.notes || "No note recorded."}</span></div></div>
       <div className="modal-actions"><button className="ui-button primary" type="button" onClick={() => setSelectedRecord(null)}>Close record</button></div>
     </Modal>}
   </>;
@@ -707,7 +704,18 @@ function DoctorAppointments() {
           <td><span className="status-badge">{appointment.source === "sample" ? "Fictional sample" : "Entered this session"}</span></td>
           <td><span className={`status-badge${completed ? " neutral" : " pending"}`}>{completed ? "Completed" : "Upcoming"}</span></td>
           <td><button className="table-action-link" type="button" disabled={completed} onClick={() => {
-            completeAppointment(appointment.patientId ?? appointment.id);
+            const visitTime = formatAppointmentTime(appointment.time);
+            const knownPatient = patients.find((patient) => patient.id === appointment.patientId);
+            completeAppointment(appointment.patientId ?? appointment.id, {
+              id: `visit-${appointment.id}`,
+              name: appointment.patientName,
+              age: knownPatient?.age ?? "Not recorded",
+              condition: appointment.visitType,
+              nextVisit: `${selectedDay.day} ${selectedDay.date} · ${visitTime}`,
+              consentStatus: "Not recorded",
+              notes: "Appointment marked complete.",
+              status: "Completed",
+            });
             toast.success(appointment.patientId ? "Visit marked complete. The patient can now see the update." : "Appointment marked complete.");
           }}>{completed ? "Completed" : "Mark complete"}</button></td>
         </tr>;

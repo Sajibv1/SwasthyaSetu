@@ -5,7 +5,7 @@ import { initialMedicines, initialReminders } from "@/data/mock-medicines";
 import { initialInventory } from "@/data/mock-pharmacies";
 import { orderRows } from "@/data/mock-health-records";
 import { initialMeals } from "@/data/mock-health-records";
-import type { DemoOrder, InventoryItem, Language, PatientMedicine, Reminder } from "@/types/domain";
+import type { DemoOrder, InventoryItem, Language, PatientMedicine, PatientRecord, Reminder } from "@/types/domain";
 
 type ReminderSettings = {
   morning: boolean;
@@ -34,8 +34,10 @@ type DemoState = {
   orders: DemoOrder[];
   advanceOrder: (id: string) => void;
   addOrder: (order: DemoOrder) => void;
+  patientRecords: PatientRecord[];
+  addPatientRecord: (record: PatientRecord) => void;
   completedAppointments: string[];
-  completeAppointment: (id: string) => void;
+  completeAppointment: (id: string, record: PatientRecord) => void;
   loggedVisits: string[];
   logVisit: (id: string) => void;
   meals: Meal[];
@@ -77,9 +79,14 @@ export const useDemoStore = create<DemoState>((set) => ({
     orders: state.orders.map((order) => order.id === id ? { ...order, status: nextStatus[order.status] } : order),
   })),
   addOrder: (order) => set((state) => ({ orders: [order, ...state.orders] })),
+  patientRecords: [],
+  addPatientRecord: (record) => set((state) => ({ patientRecords: [record, ...state.patientRecords] })),
   completedAppointments: [],
-  completeAppointment: (id) => set((state) => ({
+  completeAppointment: (id, record) => set((state) => ({
     completedAppointments: state.completedAppointments.includes(id) ? state.completedAppointments : [...state.completedAppointments, id],
+    patientRecords: state.patientRecords.some((item) => item.id === record.id)
+      ? state.patientRecords.map((item) => item.id === record.id ? record : item)
+      : [record, ...state.patientRecords],
   })),
   loggedVisits: [],
   logVisit: (id) => set((state) => ({

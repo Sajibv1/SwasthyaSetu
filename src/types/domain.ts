@@ -138,6 +138,17 @@ export type DemoPatient = {
   prescriptions: { medicine: string; date: string; status: string }[];
 };
 
+export type PatientRecord = {
+  id: string;
+  name: string;
+  age: string;
+  condition: string;
+  nextVisit: string;
+  consentStatus: "Confirmed" | "Pending" | "Not recorded";
+  notes: string;
+  status?: "Completed";
+};
+
 export type MaternalProfile = {
   id: string;
   name: string;
