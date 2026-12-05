@@ -92,10 +92,10 @@ const sectionTitles: Record<string, { title: string; subtitle: string }> = {
   assistant: { title: "Your health companion", subtitle: "Ask general health questions in Bangla or English." },
   health: { title: "Health records", subtitle: "Keep an eye on your measurements and care history." },
   inventory: { title: "Inventory", subtitle: "A clearer view of your medicine stock and reorder needs." },
-  orders: { title: "Orders", subtitle: "Manage demo requests and keep each order moving." },
+  orders: { title: "Orders", subtitle: "Manage requests and keep each order moving." },
   analytics: { title: "Demand insights", subtitle: "Explore sample trends to support day-to-day planning." },
-  patients: { title: "Patient records", subtitle: "Fictional demo records for connected consultations." },
-  appointments: { title: "Appointments", subtitle: "Review and update your upcoming demo consultations." },
+  patients: { title: "Patient records", subtitle: "Manage patient details and upcoming consultations." },
+  appointments: { title: "Appointments", subtitle: "Review and update your upcoming consultations." },
   maternal: { title: "Maternal care", subtitle: "Support community follow-ups with a clear visit overview." },
 };
 
@@ -104,7 +104,7 @@ function PageHeading({ section, action, title, subtitle }: { section: string; ac
   return (
     <div className="page-heading">
       <div>
-        <div className="page-eyebrow">SWASTHYASETU · DEMO WORKSPACE</div>
+        <div className="page-eyebrow">SWASTHYASETU · CARE WORKSPACE</div>
         <h1>{title ?? heading.title}</h1>
         <p>{subtitle ?? heading.subtitle}</p>
       </div>
@@ -217,7 +217,7 @@ function PrescriptionStudio() {
         setImage(null);
       }
     } else {
-      setFileName("Sample prescription · demonstration");
+      setFileName("Sample prescription preview");
       setImage(null);
     }
     setStatus("processing");
@@ -235,12 +235,12 @@ function PrescriptionStudio() {
 
   return <>
     <PageHeading section="prescriptions" action={<Link className="ui-button" href="/patient/medications"><Pill size={13} /> My medications</Link>} />
-    <div className="notice-banner warning scanner-disclaimer"><Sparkles size={14} /><span><b>Simulated AI demonstration.</b> This prototype does not read or interpret your uploaded prescription. Sample extraction details are fictional and must not be used for medical decisions.</span></div>
+    <div className="notice-banner warning scanner-disclaimer"><Sparkles size={14} /><span><b>Simulated AI preview.</b> This prototype does not read or interpret your uploaded prescription. Sample extraction details are fictional and must not be used for medical decisions.</span></div>
     <div className="scanner-layout">
       <section className="upload-panel">
         <h2>Upload a prescription</h2><p>Choose an image or use our sample to explore the review flow.</p>
         {image ? <Image className="uploaded-preview" src={image} alt={`Preview of ${fileName}`} width={480} height={260} unoptimized /> : fileName ? (
-          <div className="demo-document"><div className="demo-document-top"><span>{fileName.includes("Sample") ? "DEMO CLINIC · DHAKA" : fileName}</span><FileImage size={13} /></div><h3>Prescription preview</h3><p>Patient: <span className="demo-scribble">Samira Rahman</span><br />Date: 12 May 2025</p><p className="demo-scribble">Metformin 500 mg — 1 tab, twice daily<br />Take after meals · 30 days</p></div>
+          <div className="demo-document"><div className="demo-document-top"><span>{fileName.includes("Sample") ? "SAMPLE CLINIC · DHAKA" : fileName}</span><FileImage size={13} /></div><h3>Prescription preview</h3><p>Patient: <span className="demo-scribble">Samira Rahman</span><br />Date: 12 May 2025</p><p className="demo-scribble">Metformin 500 mg — 1 tab, twice daily<br />Take after meals · 30 days</p></div>
         ) : (
           <div className={`upload-zone${dragging ? " dragging" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); processFile(event.dataTransfer.files[0]); }}>
             <span className="upload-icon"><Upload size={18} /></span><strong>Drop your file here</strong><small>or choose from your device · JPG, PNG, PDF</small>
@@ -252,9 +252,9 @@ function PrescriptionStudio() {
         <div className="prescription-note"><ShieldCheck size={13} /><span>Use fictional data only. Files are previewed locally and are not sent to a server.</span></div>
       </section>
       <section className="scan-result">
-        <div className="scan-result-header"><div><h2>Review extracted details</h2><p>Confirm each field before adding to your demo list.</p></div>{status === "ready" && <span className="scan-status"><BadgeCheck size={11} /> Simulated result</span>}</div>
-        {status === "empty" && <div className="empty-state"><span className="upload-icon"><FileText size={18} /></span><b>Your review appears here</b><p>Try the sample prescription to see editable, clearly labeled demo details.</p></div>}
-        {status === "processing" && <div className="processing-state"><span className="processing-spinner" /><b>Preparing your demo review…</b><p>Showing how a review flow could look. No AI or prescription analysis is happening.</p></div>}
+        <div className="scan-result-header"><div><h2>Review extracted details</h2><p>Confirm each field before adding to your medicine list.</p></div>{status === "ready" && <span className="scan-status"><BadgeCheck size={11} /> Simulated result</span>}</div>
+        {status === "empty" && <div className="empty-state"><span className="upload-icon"><FileText size={18} /></span><b>Your review appears here</b><p>Try the sample prescription to see editable, clearly labeled sample details.</p></div>}
+        {status === "processing" && <div className="processing-state"><span className="processing-spinner" /><b>Preparing your sample review…</b><p>Showing how a review flow could look. No AI or prescription analysis is happening.</p></div>}
         {status === "ready" && <><div className="medicine-fields">
           {([
             ["name", "Medicine name", "Metformin", false],
@@ -269,13 +269,13 @@ function PrescriptionStudio() {
               <input id={`medicine-${field}`} className={uncertain ? "needs-review" : ""} value={medicine[field]} placeholder={placeholder} onChange={(event) => setMedicine({ ...medicine, [field]: event.target.value })} />
             </div>
           ))}
-        </div><div className="confirm-row"><small>Confidence is illustrative, not clinically validated.</small><button type="button" className="ui-button primary" onClick={() => { setConfirmed(true); toast.success("Demo medicine confirmed."); }}><Check size={13} /> Confirm details</button></div>{confirmed && <div className="notice-banner confirmation-banner"><CheckCircle2 size={13} /><span>Saved to this demo session. No health data is stored.</span></div>}</>}
+        </div><div className="confirm-row"><small>Confidence is illustrative, not clinically validated.</small><button type="button" className="ui-button primary" onClick={() => { setConfirmed(true); toast.success("Sample medicine confirmed."); }}><Check size={13} /> Confirm details</button></div>{confirmed && <div className="notice-banner confirmation-banner"><CheckCircle2 size={13} /><span>Saved for this session. No health data is stored.</span></div>}</>}
       </section>
     </div>
-    <Panel title="Recent prescriptions" subtitle="Fictional history for demonstration" className="prescription-history">
+    <Panel title="Recent prescriptions" subtitle="Fictional sample records" className="prescription-history">
       <div className="table-wrap"><table className="data-table"><thead><tr><th>Prescription</th><th>Provider</th><th>Date</th><th>Status</th><th /></tr></thead><tbody>
         <tr><td><span className="table-primary">Metformin · 30 days</span><span className="table-secondary">2 medicines</span></td><td>Dr. A. Rahman</td><td>12 May 2025</td><td><span className="status-badge">Reviewed</span></td><td><Link className="panel-link" href="/patient/medications">View</Link></td></tr>
-        <tr><td><span className="table-primary">Vitamin D3 · 14 days</span><span className="table-secondary">1 medicine</span></td><td>Dr. S. Kabir</td><td>29 Apr 2025</td><td><span className="status-badge neutral">Demo record</span></td><td><Link className="panel-link" href="/patient/medications">View</Link></td></tr>
+        <tr><td><span className="table-primary">Vitamin D3 · 14 days</span><span className="table-secondary">1 medicine</span></td><td>Dr. S. Kabir</td><td>29 Apr 2025</td><td><span className="status-badge neutral">Sample record</span></td><td><Link className="panel-link" href="/patient/medications">View</Link></td></tr>
       </tbody></table></div>
     </Panel>
   </>;
@@ -293,11 +293,11 @@ function Medications({ reminders, onToggle }: { reminders: Reminder[]; onToggle:
     ]} />
     <Panel title="Your week" subtitle="A simple view of your upcoming routine">
       <div className="calendar-strip">{week.map(([day, date], index) => <div className={`calendar-day${index === 0 ? " today" : ""}`} key={day}>{day}<b>{date}</b></div>)}</div>
-      <div className="notice-banner"><BellRing size={13} /><span>Reminders are for demonstration only. Follow instructions from your healthcare professional.</span></div>
+      <div className="notice-banner"><BellRing size={13} /><span>Reminder times are illustrative. Follow instructions from your healthcare professional.</span></div>
     </Panel>
     <div className="content-grid equal medication-panels"><Panel title="Today’s schedule" subtitle="Tap a reminder to mark it complete">
       <div className="schedule-list">{reminders.map((item, index) => <div className="schedule-item" key={`${item.name}-${item.time}`}><span className="schedule-time">{item.time}</span><span className={`schedule-indicator${index === 1 ? " amber" : ""}`}>{item.done ? <Check size={12} /> : <Pill size={12} />}</span><span className="schedule-copy"><b>{item.name}</b><small>{item.detail}</small></span><button type="button" className={`schedule-action${item.done ? " done" : ""}`} onClick={() => onToggle(index)}>{item.done ? "Completed" : "Mark taken"}</button></div>)}</div>
-    </Panel><Panel title="My medicines" subtitle="Prescription details · demo information">
+    </Panel><Panel title="My medicines" subtitle="Prescription details · sample information">
       <div className="medicine-list">{[["Metformin 500 mg", "1 tablet · Twice daily", "8 days remaining"], ["Vitamin D3 1000 IU", "1 tablet · Once daily", "12 days remaining"], ["Omeprazole 20 mg", "1 capsule · Once daily", "21 days remaining"]].map(([name, detail, remaining]) => <div className="medicine-card" key={name}><span className="medicine-card-icon"><Pill size={15} /></span><span className="medicine-card-copy"><b>{name}</b><small>{detail}</small></span><span className="medicine-card-time">{remaining}</span></div>)}</div>
     </Panel></div>
   </>;
@@ -324,20 +324,20 @@ function Pharmacies() {
 
   return <>
     <PageHeading section="pharmacies" action={<button className="ui-button" type="button" onClick={() => toast.info("Showing sample pharmacies around Dhanmondi, Dhaka.")}><MapPin size={13} /> Dhanmondi, Dhaka <ChevronDown size={11} /></button>} />
-    <div className="notice-banner warning"><AlertCircle size={13} /><span>All pharmacy locations, hours, prices, and availability are fictional demonstration data—not live inventory.</span></div>
+    <div className="notice-banner warning"><AlertCircle size={13} /><span>All pharmacy locations, hours, prices, and availability are fictional sample data—not live inventory.</span></div>
     <Panel title="Explore local pharmacies" subtitle="Search by pharmacy name or neighborhood">
       <label className="inline-search"><Search size={13} /><input aria-label="Search pharmacies" placeholder="Search pharmacy or area..." value={query} onChange={(event) => setQuery(event.target.value)} /></label>
       <div className="filter-row pharmacy-filters">{filters.map((item) => <button key={item} type="button" onClick={() => setFilter(item)} className={`filter-chip${filter === item ? " selected" : ""}`}>{item}</button>)}</div>
       <div className="pharmacy-grid">{filtered.map((pharmacy) => <article className="pharmacy-card" key={pharmacy.name}>
         <div className="pharmacy-title"><span className={`pharmacy-logo ${pharmacy.tint}`}><Store size={16} /></span><span><h3>{pharmacy.name}</h3><p>{pharmacy.area}</p></span><span className={`status-badge${pharmacy.open ? "" : " pending"}`}>{pharmacy.open ? "Open" : "Closed"}</span></div>
-        <div className="pharmacy-meta"><span><MapPin size={11} /> {pharmacy.distance}</span><span><Star size={11} /> {pharmacy.rating} demo</span></div>
+        <div className="pharmacy-meta"><span><MapPin size={11} /> {pharmacy.distance}</span><span><Star size={11} /> {pharmacy.rating} sample</span></div>
         <div className="inventory-availability"><span>{getPharmacyAvailability(pharmacy)}</span><button type="button" className="ui-button" onClick={() => setSelected(pharmacy.name)}>View pharmacy</button></div>
       </article>)}</div>
-      {!filtered.length && <div className="empty-state"><b>No demo pharmacies match</b><p>Try a different name or area.</p></div>}
+      {!filtered.length && <div className="empty-state"><b>No sample pharmacies match</b><p>Try a different name or area.</p></div>}
     </Panel>
-    {selected && <Modal title={selected} description="Fictional pharmacy listing · Demo information" onClose={() => setSelected(null)}>
+    {selected && <Modal title={selected} description="Fictional pharmacy listing · Sample information" onClose={() => setSelected(null)}>
       <div className="pharmacy-modal-info"><div className="notice-banner warning"><AlertCircle size={13} /><span>Availability is sample information and has not been verified.</span></div><div className="pharmacy-meta"><span><MapPin size={12} /> Dhanmondi, Dhaka</span><span><Clock3 size={12} /> Sample hours: 9 AM–10 PM</span></div><div className="field"><label htmlFor="medicine-search">Medicine to request</label><input id="medicine-search" placeholder="e.g. Metformin 500 mg" /></div></div>
-      <div className="modal-actions"><button type="button" className="ui-button" onClick={() => setSelected(null)}>Cancel</button><button type="button" className="ui-button primary" onClick={() => { setSelected(null); toast.success("Demo request placed. No order was sent."); }}>Request medicine</button></div>
+      <div className="modal-actions"><button type="button" className="ui-button" onClick={() => setSelected(null)}>Cancel</button><button type="button" className="ui-button primary" onClick={() => { setSelected(null); toast.success("Sample request placed. No order was sent."); }}>Request medicine</button></div>
     </Modal>}
   </>;
 }
@@ -357,7 +357,7 @@ const bengaliAnswers = [
 ];
 
 function Assistant() {
-  const [messages, setMessages] = useState<ChatMessage[]>([{ text: "Hello! I can share general health information in this demo. What would you like to explore?", mine: false }]);
+  const [messages, setMessages] = useState<ChatMessage[]>([{ text: "Hello! I can share general health information from a fixed set of responses. What would you like to explore?", mine: false }]);
   const [input, setInput] = useState("");
   const [bangla, setBangla] = useState(false);
   const topics = bangla ? bengaliTopics : suggestedTopics;
@@ -372,14 +372,14 @@ function Assistant() {
   }
 
   return <>
-    <PageHeading section="assistant" title={bangla ? "আপনার স্বাস্থ্যসঙ্গী" : undefined} subtitle={bangla ? "বাংলা বা ইংরেজিতে সাধারণ স্বাস্থ্যতথ্য জানুন।" : undefined} action={<button type="button" className="ui-button" onClick={() => { setBangla(!bangla); toast.success(`Demo language: ${bangla ? "English" : "বাংলা"}`); }}>{bangla ? "বাংলা" : "English"} <ChevronDown size={11} /></button>} />
+    <PageHeading section="assistant" title={bangla ? "আপনার স্বাস্থ্যসঙ্গী" : undefined} subtitle={bangla ? "বাংলা বা ইংরেজিতে সাধারণ স্বাস্থ্যতথ্য জানুন।" : undefined} action={<button type="button" className="ui-button" onClick={() => { setBangla(!bangla); toast.success(`Sample language: ${bangla ? "English" : "বাংলা"}`); }}>{bangla ? "বাংলা" : "English"} <ChevronDown size={11} /></button>} />
     <div className="chat-layout">
       <section className="panel chat-panel">
-        <div className="chat-heading"><span className="assistant-avatar"><Sparkles size={16} /></span><span><b>{bangla ? "স্বাস্থ্য সহায়ক" : "SwasthyaSetu Health Assistant"}</b><small>{bangla ? "সাধারণ তথ্য · পূর্বনির্ধারিত ডেমো উত্তর" : "General information · Predefined demo responses"}</small></span><span className="status-badge"><span className="online-dot" /> Demo</span></div>
-        <div className="chat-messages">{messages.map((message, index) => <div className={`message${message.mine ? " user" : ""}`} key={`${index}-${message.text}`}>{message.text}<small>{message.mine ? "You · just now" : "Health assistant · demo"}</small></div>)}</div>
+        <div className="chat-heading"><span className="assistant-avatar"><Sparkles size={16} /></span><span><b>{bangla ? "স্বাস্থ্য সহায়ক" : "SwasthyaSetu Health Assistant"}</b><small>{bangla ? "সাধারণ তথ্য · পূর্বনির্ধারিত নমুনা উত্তর" : "General information · Predefined sample responses"}</small></span><span className="status-badge"><span className="online-dot" /> Sample</span></div>
+        <div className="chat-messages">{messages.map((message, index) => <div className={`message${message.mine ? " user" : ""}`} key={`${index}-${message.text}`}>{message.text}<small>{message.mine ? "You · just now" : "Health assistant · sample"}</small></div>)}</div>
         <form className="chat-composer" onSubmit={(event) => { event.preventDefault(); sendMessage(input); }}><input aria-label="Ask the health assistant" placeholder={bangla ? "সাধারণ স্বাস্থ্যবিষয়ক প্রশ্ন লিখুন..." : "Ask a general health question..."} value={input} onChange={(event) => setInput(event.target.value)} /><button className="chat-send" aria-label={bangla ? "বার্তা পাঠান" : "Send message"} type="submit"><Send size={14} /></button></form>
       </section>
-      <div className="chat-side"><Panel title={bangla ? "একটি বিষয় বেছে নিন" : "Try a topic"} subtitle={bangla ? "পূর্বনির্ধারিত ডেমো প্রশ্ন" : "Prewritten demo prompts"}><div className="topic-list">{topics.map((topic) => <button key={topic} className="topic-button" type="button" onClick={() => sendMessage(topic)}>{topic} <ArrowRight size={11} /></button>)}</div></Panel><div className="disclaimer"><b>{bangla ? "গুরুত্বপূর্ণ" : "Important"}</b><br />{bangla ? "এই সহায়ক সাধারণ স্বাস্থ্যতথ্য দেয়, রোগ নির্ণয় নয়। জরুরি উপসর্গ থাকলে দ্রুত স্বাস্থ্যসেবা নিন।" : "This assistant provides general health information, not medical diagnosis. For urgent symptoms, seek professional medical care."}</div></div>
+      <div className="chat-side"><Panel title={bangla ? "একটি বিষয় বেছে নিন" : "Try a topic"} subtitle={bangla ? "পূর্বনির্ধারিত নমুনা প্রশ্ন" : "Prewritten sample prompts"}><div className="topic-list">{topics.map((topic) => <button key={topic} className="topic-button" type="button" onClick={() => sendMessage(topic)}>{topic} <ArrowRight size={11} /></button>)}</div></Panel><div className="disclaimer"><b>{bangla ? "গুরুত্বপূর্ণ" : "Important"}</b><br />{bangla ? "এই সহায়ক সাধারণ স্বাস্থ্যতথ্য দেয়, রোগ নির্ণয় নয়। জরুরি উপসর্গ থাকলে দ্রুত স্বাস্থ্যসেবা নিন।" : "This assistant provides general health information, not medical diagnosis. For urgent symptoms, seek professional medical care."}</div></div>
     </div>
   </>;
 }
@@ -388,20 +388,20 @@ function HealthRecords() {
   const [period, setPeriod] = useState("Last 7 days");
   const chartData = period === "Last 7 days" ? glucoseData : monthlyGlucoseData;
   return <>
-    <PageHeading section="health" action={<button className="ui-button" type="button" onClick={() => toast.info("Health record export is not connected in this demo.")}><FileText size={13} /> Export records</button>} />
-    <div className="notice-banner"><ShieldCheck size={13} /><span>These fictional measurements are educational demo data only, not medical advice or a diagnosis.</span></div>
+    <PageHeading section="health" action={<button className="ui-button" type="button" onClick={() => toast.info("Health record export is not available yet.")}><FileText size={13} /> Export records</button>} />
+    <div className="notice-banner"><ShieldCheck size={13} /><span>These fictional measurements are educational sample data only, not medical advice or a diagnosis.</span></div>
     <div className="stat-grid health-stats">
-      <div className="health-metric"><small>Blood glucose · sample</small><strong>6.0 <small>mmol/L</small></strong><span>Latest demo entry · 12 May</span></div>
-      <div className="health-metric"><small>Blood pressure · sample</small><strong>120/80 <small>mmHg</small></strong><span>Latest demo entry · 10 May</span></div>
-      <div className="health-metric"><small>Weight · sample</small><strong>64.2 <small>kg</small></strong><span>Latest demo entry · 08 May</span></div>
+      <div className="health-metric"><small>Blood glucose · sample</small><strong>6.0 <small>mmol/L</small></strong><span>Latest sample entry · 12 May</span></div>
+      <div className="health-metric"><small>Blood pressure · sample</small><strong>120/80 <small>mmHg</small></strong><span>Latest sample entry · 10 May</span></div>
+      <div className="health-metric"><small>Weight · sample</small><strong>64.2 <small>kg</small></strong><span>Latest sample entry · 08 May</span></div>
       <div className="health-metric"><small>Check-ins this month</small><strong>08</strong><span>Across 3 sample measures</span></div>
     </div>
     <Panel title="Blood glucose history" subtitle={`Fictional sample values · mmol/L · ${period.toLowerCase()}`} action={<select className="chart-filter" aria-label="Health chart range" value={period} onChange={(event) => setPeriod(event.target.value)}><option>Last 7 days</option><option>Last month</option></select>}>
       <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={chartData} margin={{ top: 12, right: 8, bottom: 0, left: -14 }}><defs><linearGradient id="glucoseFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#52b98c" stopOpacity={0.22} /><stop offset="95%" stopColor="#52b98c" stopOpacity={0} /></linearGradient></defs><CartesianGrid stroke="#f0f3f1" vertical={false} /><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#86928b", fontSize: 12 }} /><YAxis domain={[4, 8]} tickLine={false} axisLine={false} tick={{ fill: "#8f9a94", fontSize: 12 }} /><Tooltip contentStyle={{ border: "1px solid #e8eeea", borderRadius: 8, fontSize: 13 }} /><Area type="monotone" dataKey="value" stroke="#35a87c" strokeWidth={2} fill="url(#glucoseFill)" activeDot={{ r: 4 }} /></AreaChart></ResponsiveContainer></div>
     </Panel>
-    <div className="content-grid equal"><Panel title="Health record timeline" subtitle="Your fictional demo activity">
-      <div className="schedule-list"><div className="schedule-item"><span className="schedule-indicator"><Activity size={12} /></span><span className="schedule-copy"><b>Glucose logged · 6.0 mmol/L</b><small>12 May 2025 · Self-recorded sample</small></span></div><div className="schedule-item"><span className="schedule-indicator"><Stethoscope size={12} /></span><span className="schedule-copy"><b>Routine check-up</b><small>08 May 2025 · Demo clinician record</small></span></div></div>
-    </Panel><Panel title="Meal & wellness notes" subtitle="Simple personal journaling"><div className="field"><label htmlFor="meal-note">Add a demo note</label><textarea id="meal-note" rows={3} placeholder="Write a note for your personal demo log..." /></div><button className="ui-button primary notes-button" type="button" onClick={() => toast.success("Demo note added to this session.")}>Save note</button></Panel></div>
+    <div className="content-grid equal"><Panel title="Health record timeline" subtitle="Your fictional sample activity">
+      <div className="schedule-list"><div className="schedule-item"><span className="schedule-indicator"><Activity size={12} /></span><span className="schedule-copy"><b>Glucose logged · 6.0 mmol/L</b><small>12 May 2025 · Self-recorded sample</small></span></div><div className="schedule-item"><span className="schedule-indicator"><Stethoscope size={12} /></span><span className="schedule-copy"><b>Routine check-up</b><small>08 May 2025 · Sample clinician record</small></span></div></div>
+    </Panel><Panel title="Meal & wellness notes" subtitle="Simple personal journaling"><div className="field"><label htmlFor="meal-note">Add a sample note</label><textarea id="meal-note" rows={3} placeholder="Write a note for your personal sample log..." /></div><button className="ui-button primary notes-button" type="button" onClick={() => toast.success("Sample note added to this session.")}>Save note</button></Panel></div>
   </>;
 }
 
@@ -429,7 +429,7 @@ function Inventory({ inventory, setInventory }: { inventory: InventoryItem[]; se
     setNewName("");
     setNewStock("24");
     setShowAdd(false);
-    toast.success("Demo inventory item added.");
+    toast.success("Sample inventory item added.");
   }
 
   return <>
@@ -440,16 +440,16 @@ function Inventory({ inventory, setInventory }: { inventory: InventoryItem[]; se
       { label: "Expiring soon", value: "06", change: "Next 60 days", icon: <Clock3 size={15} />, tint: "blue-icon" },
       { label: "Stock value", value: "৳ 84.2k", change: "+6.2%", icon: <ShoppingBag size={15} />, tint: "purple-icon" },
     ]} />
-    <Panel title="Medicine stock" subtitle="Manage your fictional demo inventory" action={<button className="ui-button" type="button" onClick={() => toast.info("Stock report uses sample data only.")}><FileText size={12} /> Export</button>}>
+    <Panel title="Medicine stock" subtitle="Manage your fictional sample inventory" action={<button className="ui-button" type="button" onClick={() => toast.info("Stock report uses sample data only.")}><FileText size={12} /> Export</button>}>
       <div className="filter-row"><label className="inline-search"><Search size={13} /><input aria-label="Search inventory" placeholder="Search medicine..." value={query} onChange={(event) => setQuery(event.target.value)} /></label>{categories.map((category) => <button key={category} className={`filter-chip${filter === category ? " selected" : ""}`} type="button" onClick={() => setFilter(category)}>{category}</button>)}</div>
       <div className="table-wrap"><table className="data-table"><thead><tr><th>Medicine</th><th>Category</th><th>Stock</th><th>Unit price</th><th>Expiry</th><th>Status</th><th>Action</th></tr></thead><tbody>
         {filtered.map((item) => <tr key={item.name}><td><span className="table-primary">{item.name}</span></td><td>{item.category}</td><td>{item.stock} units</td><td>৳ {item.price.toFixed(2)}</td><td>{item.expiry}</td><td><span className={`status-badge${item.stock <= item.reorder ? " pending" : ""}`}>{item.stock <= item.reorder ? "Low stock" : "In stock"}</span></td><td><button className="table-action-link" type="button" onClick={() => { setEditing(item); setNewStock(String(item.stock)); }}>Adjust</button></td></tr>)}
       </tbody></table></div>
       {!filtered.length && <div className="empty-state"><b>No medicines found</b><p>Try a different search or category.</p></div>}
     </Panel>
-    <div className="notice-banner warning inventory-note"><Sparkles size={13} /><span>Demo insight: sample demand trends suggest reviewing the Amoxicillin stock level. This is not a real forecast.</span></div>
-    {showAdd && <Modal title="Add medicine" description="Create a fictional inventory entry for this session." onClose={() => setShowAdd(false)}><form className="modal-form" onSubmit={saveMedicine}><div className="field"><label htmlFor="new-med-name">Medicine name</label><input id="new-med-name" value={newName} onChange={(event) => setNewName(event.target.value)} placeholder="e.g. Vitamin C 500 mg" required /></div><div className="field"><label htmlFor="new-med-stock">Stock quantity</label><input id="new-med-stock" type="number" min="0" value={newStock} onChange={(event) => setNewStock(event.target.value)} required /></div><div className="modal-actions"><button className="ui-button" type="button" onClick={() => setShowAdd(false)}>Cancel</button><button className="ui-button primary" type="submit">Add to demo inventory</button></div></form></Modal>}
-    {editing && <Modal title={`Adjust ${editing.name}`} description="Update this demo stock quantity." onClose={() => setEditing(null)}><form className="modal-form" onSubmit={(event) => { event.preventDefault(); const amount = Number(newStock); if (!Number.isFinite(amount) || amount < 0) { toast.error("Enter a valid stock quantity."); return; } setInventory(inventory.map((item) => item.name === editing.name ? { ...item, stock: amount } : item)); setEditing(null); toast.success("Demo stock updated."); }}><div className="field"><label htmlFor="adjust-stock">Stock quantity</label><input id="adjust-stock" type="number" min="0" value={newStock} onChange={(event) => setNewStock(event.target.value)} /></div><div className="modal-actions"><button className="ui-button" type="button" onClick={() => setEditing(null)}>Cancel</button><button className="ui-button primary" type="submit">Save quantity</button></div></form></Modal>}
+    <div className="notice-banner warning inventory-note"><Sparkles size={13} /><span>Sample insight: sample demand trends suggest reviewing the Amoxicillin stock level. This is not a real forecast.</span></div>
+    {showAdd && <Modal title="Add medicine" description="Create a fictional inventory entry for this session." onClose={() => setShowAdd(false)}><form className="modal-form" onSubmit={saveMedicine}><div className="field"><label htmlFor="new-med-name">Medicine name</label><input id="new-med-name" value={newName} onChange={(event) => setNewName(event.target.value)} placeholder="e.g. Vitamin C 500 mg" required /></div><div className="field"><label htmlFor="new-med-stock">Stock quantity</label><input id="new-med-stock" type="number" min="0" value={newStock} onChange={(event) => setNewStock(event.target.value)} required /></div><div className="modal-actions"><button className="ui-button" type="button" onClick={() => setShowAdd(false)}>Cancel</button><button className="ui-button primary" type="submit">Add to sample inventory</button></div></form></Modal>}
+    {editing && <Modal title={`Adjust ${editing.name}`} description="Update this sample stock quantity." onClose={() => setEditing(null)}><form className="modal-form" onSubmit={(event) => { event.preventDefault(); const amount = Number(newStock); if (!Number.isFinite(amount) || amount < 0) { toast.error("Enter a valid stock quantity."); return; } setInventory(inventory.map((item) => item.name === editing.name ? { ...item, stock: amount } : item)); setEditing(null); toast.success("Sample stock updated."); }}><div className="field"><label htmlFor="adjust-stock">Stock quantity</label><input id="adjust-stock" type="number" min="0" value={newStock} onChange={(event) => setNewStock(event.target.value)} /></div><div className="modal-actions"><button className="ui-button" type="button" onClick={() => setEditing(null)}>Cancel</button><button className="ui-button primary" type="submit">Save quantity</button></div></form></Modal>}
   </>;
 }
 
@@ -460,13 +460,13 @@ function PharmacyDashboard({ inventory }: { inventory: InventoryItem[] }) {
       { label: "Orders today", value: "24", change: "+12%", icon: <ShoppingBag size={15} />, tint: "mint-icon" },
       { label: "Inventory items", value: String(inventory.length + 127), change: "+4 this week", icon: <Package size={15} />, tint: "blue-icon" },
       { label: "Low stock", value: String(inventory.filter((item) => item.stock <= item.reorder).length + 3), change: "Review items", icon: <AlertCircle size={15} />, tint: "peach-icon", warning: true },
-      { label: "Demo sales", value: "৳ 18,420", change: "+8.4%", icon: <ArrowUpRight size={15} />, tint: "purple-icon" },
+      { label: "Sample sales", value: "৳ 18,420", change: "+8.4%", icon: <ArrowUpRight size={15} />, tint: "purple-icon" },
     ]} />
     <div className="content-grid"><SalesChart /><Panel title="Inventory to review" subtitle="Sample reorder thresholds" action={<Link href="/pharmacy/inventory" className="panel-link">View inventory <ArrowRight size={12} /></Link>}>
       <div className="schedule-list">{inventory.filter((item) => item.stock <= item.reorder).slice(0, 3).map((item) => <div className="schedule-item" key={item.name}><span className="schedule-indicator amber"><Package size={12} /></span><span className="schedule-copy"><b>{item.name}</b><small>{item.stock} in stock · {item.reorder} reorder threshold</small></span><span className="status-badge pending">Low</span></div>)}</div>
     </Panel></div>
-    <Panel title="Recent demo orders" subtitle="Fictional requests · no real customer data" action={<Link href="/pharmacy/orders" className="panel-link">Manage orders <ArrowRight size={12} /></Link>}><OrderTable compact /></Panel>
-    <div className="notice-banner warning insight-banner"><Sparkles size={13} /><span><b>Demo inventory insight:</b> Amoxicillin stock may need review based on fictional sample demand trends. This is not an actual prediction.</span></div>
+    <Panel title="Recent sample orders" subtitle="Fictional requests · no real customer data" action={<Link href="/pharmacy/orders" className="panel-link">Manage orders <ArrowRight size={12} /></Link>}><OrderTable compact /></Panel>
+    <div className="notice-banner warning insight-banner"><Sparkles size={13} /><span><b>Sample inventory insight:</b> Amoxicillin stock may need review based on fictional sample demand trends. This is not an actual prediction.</span></div>
   </>;
 }
 
@@ -480,11 +480,11 @@ function SalesChart() {
 
 function OrderTable({ compact = false }: { compact?: boolean }) {
   const [orders, setOrders] = useState(orderRows);
-  return <div className="table-wrap"><table className="data-table"><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody>{orders.slice(0, compact ? 3 : undefined).map((order) => <tr key={order.id}><td><span className="table-primary">{order.id}</span></td><td>{order.customer}</td><td>{order.items}</td><td>{order.total}</td><td><span className={`status-badge${order.status === "New" ? " pending" : ""}`}>{order.status}</span></td><td><button type="button" className="table-action-link" onClick={() => { setOrders((current) => current.map((item) => item.id === order.id ? { ...item, status: item.status === "Completed" ? "Completed" : item.status === "New" ? "Preparing" : item.status === "Preparing" ? "Ready" : "Completed" } : item)); toast.success("Demo order status updated."); }}>{order.status === "Completed" ? "View" : "Update"}</button></td></tr>)}</tbody></table></div>;
+  return <div className="table-wrap"><table className="data-table"><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody>{orders.slice(0, compact ? 3 : undefined).map((order) => <tr key={order.id}><td><span className="table-primary">{order.id}</span></td><td>{order.customer}</td><td>{order.items}</td><td>{order.total}</td><td><span className={`status-badge${order.status === "New" ? " pending" : ""}`}>{order.status}</span></td><td><button type="button" className="table-action-link" onClick={() => { setOrders((current) => current.map((item) => item.id === order.id ? { ...item, status: item.status === "Completed" ? "Completed" : item.status === "New" ? "Preparing" : item.status === "Preparing" ? "Ready" : "Completed" } : item)); toast.success("Sample order status updated."); }}>{order.status === "Completed" ? "View" : "Update"}</button></td></tr>)}</tbody></table></div>;
 }
 
 function PharmacyOrders() {
-  return <><PageHeading section="orders" action={<button className="ui-button" type="button" onClick={() => toast.info("New orders appear as sample requests in this demo.")}><ShoppingBag size={13} /> Demo order inbox</button>} /><StatCards items={[
+  return <><PageHeading section="orders" action={<button className="ui-button" type="button" onClick={() => toast.info("New orders are listed here as sample requests.")}><ShoppingBag size={13} /> Sample order inbox</button>} /><StatCards items={[
     { label: "New requests", value: "04", change: "+2 today", icon: <BellRing size={15} />, tint: "peach-icon" },
     { label: "Preparing", value: "06", change: "In progress", icon: <Package size={15} />, tint: "blue-icon" },
     { label: "Ready for pickup", value: "03", change: "Awaiting pickup", icon: <CheckCircle2 size={15} />, tint: "mint-icon" },
@@ -493,55 +493,253 @@ function PharmacyOrders() {
 }
 
 function PharmacyAnalytics() {
-  return <><PageHeading section="analytics" /><div className="notice-banner warning"><Sparkles size={13} /><span>All analytics are generated from mock data for demonstration; they do not represent actual demand or sales.</span></div><div className="content-grid"><SalesChart /><Panel title="Sample order volume" subtitle="Fictional orders per day"><div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={salesData} margin={{ top: 12, right: 6, bottom: 0, left: -14 }}><CartesianGrid stroke="#f0f3f1" vertical={false} /><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#86928b", fontSize: 12 }} /><YAxis tickLine={false} axisLine={false} tick={{ fill: "#8f9a94", fontSize: 12 }} /><Tooltip contentStyle={{ border: "1px solid #e8eeea", borderRadius: 8, fontSize: 13 }} /><Bar dataKey="orders" name="Orders" fill="#80b5d4" radius={[4, 4, 0, 0]} maxBarSize={25} /></BarChart></ResponsiveContainer></div></Panel></div><div className="content-grid equal"><Panel title="Sample demand snapshot" subtitle="Relative search interest · illustration"><div className="demand-list">{[["Pain relief", "High", "78%"], ["Diabetes care", "Steady", "62%"], ["Allergy care", "Growing", "48%"], ["Digestive health", "Steady", "41%"]].map(([name, status, value]) => <div className="demand-row" key={name}><span><b>{name}</b><small>{status} sample interest</small></span><div className="demand-bar"><i style={{ width: value }} /></div><strong>{value}</strong></div>)}</div></Panel><Panel title="Illustrative inventory insight" subtitle="AI-style demo card"><div className="notice-banner warning"><Sparkles size={14} /><span>“Amoxicillin stock may require review based on sample demand trends.”<br /><br />Demonstration only—not a real forecast. Consult your own records before making inventory decisions.</span></div></Panel></div></>;
+  return <><PageHeading section="analytics" /><div className="notice-banner warning"><Sparkles size={13} /><span>These analytics use fictional sample data and do not represent actual demand or sales.</span></div><div className="content-grid"><SalesChart /><Panel title="Sample order volume" subtitle="Fictional orders per day"><div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={salesData} margin={{ top: 12, right: 6, bottom: 0, left: -14 }}><CartesianGrid stroke="#f0f3f1" vertical={false} /><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#86928b", fontSize: 12 }} /><YAxis tickLine={false} axisLine={false} tick={{ fill: "#8f9a94", fontSize: 12 }} /><Tooltip contentStyle={{ border: "1px solid #e8eeea", borderRadius: 8, fontSize: 13 }} /><Bar dataKey="orders" name="Orders" fill="#80b5d4" radius={[4, 4, 0, 0]} maxBarSize={25} /></BarChart></ResponsiveContainer></div></Panel></div><div className="content-grid equal"><Panel title="Sample demand snapshot" subtitle="Relative search interest · illustration"><div className="demand-list">{[["Pain relief", "High", "78%"], ["Diabetes care", "Steady", "62%"], ["Allergy care", "Growing", "48%"], ["Digestive health", "Steady", "41%"]].map(([name, status, value]) => <div className="demand-row" key={name}><span><b>{name}</b><small>{status} sample interest</small></span><div className="demand-bar"><i style={{ width: value }} /></div><strong>{value}</strong></div>)}</div></Panel><Panel title="Illustrative inventory insight" subtitle="AI-style sample card"><div className="notice-banner warning"><Sparkles size={14} /><span>“Amoxicillin stock may require review based on sample demand trends.”<br /><br />Sample only—not a real forecast. Consult your own records before making inventory decisions.</span></div></Panel></div></>;
 }
 
 function DoctorDashboard() {
   return <><PageHeading section="dashboard" title="Good morning, Dr. Rahman" subtitle="Your consultations and patient follow-ups, in one place." action={<Link href="/doctor/appointments" className="ui-button primary"><CalendarDays size={13} /> Manage appointments</Link>} /><StatCards items={[
     { label: "Appointments today", value: "08", change: "3 remaining", icon: <CalendarDays size={15} />, tint: "mint-icon" },
-    { label: "Demo patient records", value: "124", change: "+6 this month", icon: <UsersRound size={15} />, tint: "blue-icon" },
+    { label: "Sample patient records", value: "124", change: "+6 this month", icon: <UsersRound size={15} />, tint: "blue-icon" },
     { label: "Pending follow-ups", value: "05", change: "Review schedule", icon: <BellRing size={15} />, tint: "peach-icon" },
     { label: "Consultations", value: "06", change: "Today", icon: <Stethoscope size={15} />, tint: "purple-icon" },
-  ]} /><div className="content-grid"><Panel title="Today’s consultations" subtitle="Fictional sample appointments" action={<Link href="/doctor/appointments" className="panel-link">Full schedule <ArrowRight size={12} /></Link>}><div className="schedule-list">{patients.slice(0, 3).map((patient, index) => <div className="schedule-item" key={patient.name}><span className="schedule-time">{["10:30", "11:15", "12:00"][index]}</span><span className="profile-avatar patient-avatar">{patient.initials}</span><span className="schedule-copy"><b>{patient.name}</b><small>{patient.condition} · {patient.age}</small></span><Link className="table-action-link" href="/doctor/patients">Open</Link></div>)}</div></Panel><Panel title="Practice snapshot" subtitle="Sample workload"><div className="doctor-snapshot"><div><b>92%</b><span>Appointment attendance</span></div><div><b>14 min</b><span>Average consultation</span></div><div><b>04</b><span>Records for follow-up</span></div></div><div className="notice-banner"><ShieldCheck size={13} /><span>All patient records in this view are fictional demonstration data.</span></div></Panel></div><Panel title="Recent patient records" subtitle="Consent-aware, fictional sample entries"><PatientTable /></Panel></>;
+  ]} /><div className="content-grid"><Panel title="Today’s consultations" subtitle="Fictional sample appointments" action={<Link href="/doctor/appointments" className="panel-link">Full schedule <ArrowRight size={12} /></Link>}><div className="schedule-list">{patients.slice(0, 3).map((patient, index) => <div className="schedule-item" key={patient.name}><span className="schedule-time">{["10:30", "11:15", "12:00"][index]}</span><span className="profile-avatar patient-avatar">{patient.initials}</span><span className="schedule-copy"><b>{patient.name}</b><small>{patient.condition} · {patient.age}</small></span><Link className="table-action-link" href="/doctor/patients">Open</Link></div>)}</div></Panel><Panel title="Practice snapshot" subtitle="Sample workload"><div className="doctor-snapshot"><div><b>92%</b><span>Appointment attendance</span></div><div><b>14 min</b><span>Average consultation</span></div><div><b>04</b><span>Records for follow-up</span></div></div><div className="notice-banner"><ShieldCheck size={13} /><span>All patient records in this view are fictional sample data.</span></div></Panel></div><Panel title="Recent patient records" subtitle="Consent-aware, fictional sample entries"><PatientTable /></Panel></>;
 }
 
 function PatientTable() {
   const [selected, setSelected] = useState<(typeof patients)[number] | null>(null);
   const [creatingPrescription, setCreatingPrescription] = useState(false);
   return <>
-    <div className="table-wrap"><table className="data-table"><thead><tr><th>Patient</th><th>Age</th><th>Care context</th><th>Next visit</th><th>Consent</th><th>Action</th></tr></thead><tbody>{patients.map((patient) => <tr key={patient.name}><td><span className="table-primary">{patient.name}</span><span className="table-secondary">Fictional demo record</span></td><td>{patient.age}</td><td>{patient.condition}</td><td>{patient.visit}</td><td><span className="status-badge">Demo consent</span></td><td><button className="table-action-link" type="button" onClick={() => { setSelected(patient); setCreatingPrescription(false); }}>View record</button></td></tr>)}</tbody></table></div>
-    {selected && <Modal title={creatingPrescription ? "Create a demo prescription" : selected.name} description={creatingPrescription ? `Fictional record for ${selected.name} · do not use as medical advice` : "Fictional patient record · consent shown for demo"} onClose={() => { setSelected(null); setCreatingPrescription(false); }}>
+    <div className="table-wrap"><table className="data-table"><thead><tr><th>Patient</th><th>Age</th><th>Care context</th><th>Next visit</th><th>Consent</th><th>Action</th></tr></thead><tbody>{patients.map((patient) => <tr key={patient.name}><td><span className="table-primary">{patient.name}</span><span className="table-secondary">Fictional sample record</span></td><td>{patient.age}</td><td>{patient.condition}</td><td>{patient.visit}</td><td><span className="status-badge">Sample consent</span></td><td><button className="table-action-link" type="button" onClick={() => { setSelected(patient); setCreatingPrescription(false); }}>View record</button></td></tr>)}</tbody></table></div>
+    {selected && <Modal title={creatingPrescription ? "Create a sample prescription" : selected.name} description={creatingPrescription ? `Fictional record for ${selected.name} · do not use as medical advice` : "Fictional patient record · sample consent indicator"} onClose={() => { setSelected(null); setCreatingPrescription(false); }}>
       {!creatingPrescription ? <>
-        <div className="patient-detail"><div className="notice-banner"><ShieldCheck size={13} /><span>Consent indicator: sample consent active for this fictional record.</span></div><div><b>Care context</b><span>{selected.condition}</span></div><div><b>Next consultation</b><span>{selected.visit}</span></div><div><b>Recent visit note</b><span>Routine follow-up; patient questions to review. Demo only.</span></div></div>
+        <div className="patient-detail"><div className="notice-banner"><ShieldCheck size={13} /><span>Consent indicator: sample consent active for this fictional record.</span></div><div><b>Care context</b><span>{selected.condition}</span></div><div><b>Next consultation</b><span>{selected.visit}</span></div><div><b>Recent visit note</b><span>Routine follow-up; patient questions to review. Sample only.</span></div></div>
         <div className="modal-actions"><button className="ui-button" type="button" onClick={() => setCreatingPrescription(true)}><Plus size={12} /> Create prescription</button><button className="ui-button primary" type="button" onClick={() => setSelected(null)}>Close record</button></div>
-      </> : <form className="modal-form" onSubmit={(event) => { event.preventDefault(); toast.success("Demo prescription created for this session."); setSelected(null); setCreatingPrescription(false); }}>
-        <div className="notice-banner warning"><AlertCircle size={13} /><span>This is a UI demonstration only. No real prescription is created or sent.</span></div>
+      </> : <form className="modal-form" onSubmit={(event) => { event.preventDefault(); toast.success("Sample prescription created for this session."); setSelected(null); setCreatingPrescription(false); }}>
+        <div className="notice-banner warning"><AlertCircle size={13} /><span>This is a user-interface preview. No real prescription is created or sent.</span></div>
         <div className="field"><label htmlFor="prescription-medicine">Medicine name</label><input id="prescription-medicine" placeholder="Enter sample medicine" required /></div>
         <div className="field"><label htmlFor="prescription-strength">Strength</label><input id="prescription-strength" placeholder="Enter sample strength" required /></div>
         <div className="field"><label htmlFor="prescription-instructions">Clinician instructions</label><textarea id="prescription-instructions" rows={3} placeholder="Enter instructions for this fictional example" required /></div>
-        <div className="modal-actions"><button className="ui-button" type="button" onClick={() => setCreatingPrescription(false)}>Back to record</button><button className="ui-button primary" type="submit">Save demo prescription</button></div>
+        <div className="modal-actions"><button className="ui-button" type="button" onClick={() => setCreatingPrescription(false)}>Back to record</button><button className="ui-button primary" type="submit">Save sample prescription</button></div>
       </form>}
     </Modal>}
   </>;
 }
 
+type DoctorPatientRecord = {
+  id: string;
+  name: string;
+  age: string;
+  condition: string;
+  nextVisit: string;
+  consentStatus: "Confirmed" | "Pending" | "Not recorded";
+  notes: string;
+};
+
+type PatientRecordDraft = Omit<DoctorPatientRecord, "id" | "nextVisit"> & {
+  visitDate: string;
+  visitTime: string;
+};
+
+function createPatientRecordDraft(): PatientRecordDraft {
+  return {
+    name: "",
+    age: "",
+    condition: "",
+    visitDate: "",
+    visitTime: "",
+    consentStatus: "Not recorded",
+    notes: "",
+  };
+}
+
 function DoctorPatients() {
-  return <><PageHeading section="patients" action={<button className="ui-button" type="button" onClick={() => toast.info("Patient records are fictional demo data.")}><UsersRound size={13} /> Demo records</button>} /><div className="notice-banner warning"><ShieldCheck size={13} /><span>Every patient name, condition, and record is fictional and provided for interface demonstration only.</span></div><Panel title="Patient records" subtitle="Consent indicator is a demonstration element"><PatientTable /></Panel></>;
+  const [records, setRecords] = useState<DoctorPatientRecord[]>([]);
+  const [draft, setDraft] = useState<PatientRecordDraft>(createPatientRecordDraft);
+  const [showAdd, setShowAdd] = useState(false);
+  const [selectedRecord, setSelectedRecord] = useState<DoctorPatientRecord | null>(null);
+
+  function addPatient(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const visitDate = draft.visitDate
+      ? new Date(`${draft.visitDate}T12:00:00`).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
+      : "";
+    const record = {
+      id: crypto.randomUUID(),
+      name: draft.name.trim(),
+      age: draft.age,
+      condition: draft.condition.trim(),
+      nextVisit: [visitDate, draft.visitTime].filter(Boolean).join(" · ") || "Not scheduled",
+      consentStatus: draft.consentStatus,
+      notes: draft.notes.trim(),
+    };
+
+    setRecords((current) => [...current, record]);
+    setShowAdd(false);
+    setDraft(createPatientRecordDraft());
+    toast.success("Patient record added to this page.");
+  }
+
+  return <>
+    <PageHeading section="patients" action={<button className="ui-button primary" type="button" onClick={() => { setDraft(createPatientRecordDraft()); setShowAdd(true); }}><Plus size={13} /> Add patient</button>} />
+    <Panel title="Patient records">
+      {records.length ? <div className="table-wrap"><table className="data-table"><thead><tr><th>Patient</th><th>Age</th><th>Care context</th><th>Next visit</th><th>Consent</th><th>Action</th></tr></thead><tbody>
+        {records.map((record) => <tr key={record.id}>
+          <td><span className="table-primary">{record.name}</span></td>
+          <td>{record.age} years</td>
+          <td>{record.condition}</td>
+          <td>{record.nextVisit}</td>
+          <td><span className={`status-badge${record.consentStatus === "Confirmed" ? "" : " neutral"}`}>{record.consentStatus}</span></td>
+          <td><button className="table-action-link" type="button" onClick={() => setSelectedRecord(record)}>View record</button></td>
+        </tr>)}
+      </tbody></table></div> : <div className="empty-state"><b>No patient records yet</b><p>Add a patient to get started.</p></div>}
+    </Panel>
+    {showAdd && <Modal title="Add patient record" description="This entry stays only while this page is open. It is not saved to a clinic system." onClose={() => setShowAdd(false)}>
+      <form className="modal-form" onSubmit={addPatient}>
+        <div className="field"><label htmlFor="patient-record-name">Patient name</label><input id="patient-record-name" value={draft.name} onChange={(event) => setDraft((current) => ({ ...current, name: event.target.value }))} autoComplete="off" maxLength={120} required /></div>
+        <div className="field"><label htmlFor="patient-record-age">Age</label><input id="patient-record-age" type="number" min="0" max="130" value={draft.age} onChange={(event) => setDraft((current) => ({ ...current, age: event.target.value }))} required /></div>
+        <div className="field"><label htmlFor="patient-record-condition">Care context</label><input id="patient-record-condition" value={draft.condition} onChange={(event) => setDraft((current) => ({ ...current, condition: event.target.value }))} maxLength={200} required /></div>
+        <div className="field"><label htmlFor="patient-record-visit-date">Next visit date</label><input id="patient-record-visit-date" type="date" value={draft.visitDate} onChange={(event) => setDraft((current) => ({ ...current, visitDate: event.target.value }))} /></div>
+        <div className="field"><label htmlFor="patient-record-visit-time">Next visit time</label><input id="patient-record-visit-time" type="time" value={draft.visitTime} onChange={(event) => setDraft((current) => ({ ...current, visitTime: event.target.value }))} /></div>
+        <div className="field"><label htmlFor="patient-record-consent">Consent status</label><select id="patient-record-consent" value={draft.consentStatus} onChange={(event) => {
+          const consentStatus = event.target.value;
+          if (consentStatus === "Confirmed" || consentStatus === "Pending" || consentStatus === "Not recorded") {
+            setDraft((current) => ({ ...current, consentStatus }));
+          }
+        }}><option>Not recorded</option><option>Pending</option><option>Confirmed</option></select></div>
+        <div className="field full"><label htmlFor="patient-record-notes">Visit note (optional)</label><textarea id="patient-record-notes" rows={3} value={draft.notes} onChange={(event) => setDraft((current) => ({ ...current, notes: event.target.value }))} maxLength={1000} /></div>
+        <div className="modal-actions"><button className="ui-button" type="button" onClick={() => setShowAdd(false)}>Cancel</button><button className="ui-button primary" type="submit">Add patient</button></div>
+      </form>
+    </Modal>}
+    {selectedRecord && <Modal title={selectedRecord.name} description={`Patient record · ${selectedRecord.age} years`} onClose={() => setSelectedRecord(null)}>
+      <div className="patient-detail"><div><b>Care context</b><span>{selectedRecord.condition}</span></div><div><b>Next visit</b><span>{selectedRecord.nextVisit}</span></div><div><b>Consent status</b><span>{selectedRecord.consentStatus}</span></div><div><b>Visit note</b><span>{selectedRecord.notes || "No note recorded."}</span></div></div>
+      <div className="modal-actions"><button className="ui-button primary" type="button" onClick={() => setSelectedRecord(null)}>Close record</button></div>
+    </Modal>}
+  </>;
+}
+
+const doctorWeek = [
+  { day: "MON", date: "12", key: "mon-12" },
+  { day: "TUE", date: "13", key: "tue-13" },
+  { day: "WED", date: "14", key: "wed-14" },
+  { day: "THU", date: "15", key: "thu-15" },
+  { day: "FRI", date: "16", key: "fri-16" },
+  { day: "SAT", date: "17", key: "sat-17" },
+  { day: "SUN", date: "18", key: "sun-18" },
+] as const;
+
+const initialAppointmentTimes: Record<string, string> = {
+  samira: "10:30",
+  tanvir: "11:15",
+  nusrat: "12:00",
+  fahim: "09:00",
+};
+
+type DoctorAppointment = {
+  id: string;
+  patientName: string;
+  patientContact: string;
+  visitType: string;
+  dateKey: (typeof doctorWeek)[number]["key"];
+  time: string;
+  source: "sample" | "entered";
+  completed: boolean;
+};
+
+function formatAppointmentTime(time: string) {
+  const [hours, minutes] = time.split(":").map(Number);
+  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
 }
 
 function DoctorAppointments() {
-  const [completed, setCompleted] = useState<string[]>([]);
-  return <><PageHeading section="appointments" action={<button className="ui-button primary" type="button" onClick={() => toast.info("Appointment creation is simulated.")}><Plus size={13} /> Add appointment</button>} /><div className="calendar-strip">{[["MON", "12"], ["TUE", "13"], ["WED", "14"], ["THU", "15"], ["FRI", "16"], ["SAT", "17"], ["SUN", "18"]].map(([day, date], index) => <div className={`calendar-day${index === 0 ? " today" : ""}`} key={day}>{day}<b>{date}</b></div>)}</div><Panel title="Upcoming consultations" subtitle="Fictional sample schedule"><div className="table-wrap"><table className="data-table"><thead><tr><th>Time</th><th>Patient</th><th>Visit type</th><th>Consent</th><th>Status</th><th>Action</th></tr></thead><tbody>{patients.map((patient, index) => <tr key={patient.name}><td>{["10:30 AM", "11:15 AM", "12:00 PM", "09:00 AM"][index]}</td><td><span className="table-primary">{patient.name}</span></td><td>{patient.condition}</td><td><span className="status-badge">Demo consent</span></td><td><span className={`status-badge${completed.includes(patient.name) ? " neutral" : " pending"}`}>{completed.includes(patient.name) ? "Completed" : "Upcoming"}</span></td><td><button className="table-action-link" type="button" onClick={() => { setCompleted((list) => list.includes(patient.name) ? list : [...list, patient.name]); toast.success("Demo appointment updated."); }}>Mark complete</button></td></tr>)}</tbody></table></div></Panel></>;
+  const [selectedDate, setSelectedDate] = useState<(typeof doctorWeek)[number]["key"]>(doctorWeek[0].key);
+  const [appointments, setAppointments] = useState<DoctorAppointment[]>(() => patients.map((patient) => ({
+    id: patient.id,
+    patientName: patient.name,
+    patientContact: "",
+    visitType: patient.condition,
+    dateKey: doctorWeek[0].key,
+    time: initialAppointmentTimes[patient.id],
+    source: "sample",
+    completed: false,
+  })));
+  const [showAdd, setShowAdd] = useState(false);
+  const [newPatientName, setNewPatientName] = useState("");
+  const [newPatientContact, setNewPatientContact] = useState("");
+  const [newVisitType, setNewVisitType] = useState("");
+  const [newAppointmentDate, setNewAppointmentDate] = useState<(typeof doctorWeek)[number]["key"]>(doctorWeek[0].key);
+  const [newAppointmentTime, setNewAppointmentTime] = useState("09:00");
+  const selectedAppointments = appointments.filter((appointment) => appointment.dateKey === selectedDate);
+  const selectedDay = doctorWeek.find((day) => day.key === selectedDate)!;
+
+  return <>
+    <PageHeading section="appointments" action={<button className="ui-button primary" type="button" onClick={() => { setNewAppointmentDate(selectedDate); setNewPatientName(""); setNewPatientContact(""); setNewVisitType(""); setNewAppointmentTime("09:00"); setShowAdd(true); }}><Plus size={13} /> Add appointment</button>} />
+    <div className="calendar-strip" role="group" aria-label="Select appointment date">
+      {doctorWeek.map((day) => (
+        <button className={`calendar-day${selectedDate === day.key ? " selected" : ""}`} type="button" key={day.key} aria-pressed={selectedDate === day.key} onClick={() => setSelectedDate(day.key)}>
+          {day.day}<b>{day.date}</b>
+        </button>
+      ))}
+    </div>
+    <Panel title="Upcoming consultations" subtitle={`Appointments for ${selectedDay.day} ${selectedDay.date}`}>
+      {selectedAppointments.length ? <div className="table-wrap"><table className="data-table"><thead><tr><th>Time</th><th>Patient</th><th>Visit type</th><th>Record</th><th>Status</th><th>Action</th></tr></thead><tbody>
+        {selectedAppointments.map((appointment) => <tr key={appointment.id}>
+          <td>{formatAppointmentTime(appointment.time)}</td>
+          <td><span className="table-primary">{appointment.patientName}</span>{appointment.patientContact && <span className="table-secondary">{appointment.patientContact}</span>}</td>
+          <td>{appointment.visitType}</td>
+          <td><span className="status-badge">{appointment.source === "sample" ? "Fictional sample" : "Entered this session"}</span></td>
+          <td><span className={`status-badge${appointment.completed ? " neutral" : " pending"}`}>{appointment.completed ? "Completed" : "Upcoming"}</span></td>
+          <td><button className="table-action-link" type="button" disabled={appointment.completed} onClick={() => {
+            setAppointments((current) => current.map((item) => item.id === appointment.id ? { ...item, completed: true } : item));
+            toast.success("Appointment updated.");
+          }}>{appointment.completed ? "Completed" : "Mark complete"}</button></td>
+        </tr>)}
+      </tbody></table></div> : <div className="empty-state"><b>No appointments scheduled</b><p>Add an appointment for this date to see it here.</p></div>}
+    </Panel>
+    {showAdd && <Modal title="Add appointment" description="Appointments are kept only while this page is open; they are not sent to a clinic." onClose={() => setShowAdd(false)}>
+      <form className="modal-form" onSubmit={(event) => {
+        event.preventDefault();
+        const patientName = newPatientName.trim();
+        const visitType = newVisitType.trim();
+        if (!patientName || !visitType) {
+          toast.error("Enter the patient name and visit type.");
+          return;
+        }
+        setAppointments((current) => [...current, {
+          id: crypto.randomUUID(),
+          patientName,
+          patientContact: newPatientContact.trim(),
+          visitType,
+          dateKey: newAppointmentDate,
+          time: newAppointmentTime,
+          source: "entered",
+          completed: false,
+        }]);
+        setSelectedDate(newAppointmentDate);
+        setShowAdd(false);
+        toast.success("Appointment added to this page.");
+      }}>
+        <div className="field"><label htmlFor="appointment-patient">Patient name</label><input id="appointment-patient" value={newPatientName} onChange={(event) => setNewPatientName(event.target.value)} placeholder="Enter patient name" required /></div>
+        <div className="field"><label htmlFor="appointment-contact">Contact number (optional)</label><input id="appointment-contact" type="tel" value={newPatientContact} onChange={(event) => setNewPatientContact(event.target.value)} placeholder="Enter contact number" /></div>
+        <div className="field"><label htmlFor="appointment-visit-type">Visit type</label><input id="appointment-visit-type" value={newVisitType} onChange={(event) => setNewVisitType(event.target.value)} placeholder="e.g. Routine follow-up" required /></div>
+        <div className="field"><label htmlFor="appointment-date">Date</label><select id="appointment-date" value={newAppointmentDate} onChange={(event) => {
+          const day = doctorWeek.find((item) => item.key === event.target.value);
+          if (day) setNewAppointmentDate(day.key);
+        }}>{doctorWeek.map((day) => <option key={day.key} value={day.key}>{day.day} {day.date}</option>)}</select></div>
+        <div className="field"><label htmlFor="appointment-time">Time</label><input id="appointment-time" type="time" value={newAppointmentTime} onChange={(event) => setNewAppointmentTime(event.target.value)} required /></div>
+        <div className="modal-actions"><button className="ui-button" type="button" onClick={() => setShowAdd(false)}>Cancel</button><button className="ui-button primary" type="submit">Add appointment</button></div>
+      </form>
+    </Modal>}
+  </>;
 }
 
 function MaternalDashboard() {
   const [visited, setVisited] = useState<string[]>([]);
-  return <><PageHeading section="maternal" action={<button className="ui-button primary" type="button" onClick={() => toast.info("Adding a pregnancy profile is not connected in this demo.")}><Plus size={13} /> Add profile</button>} /><div className="notice-banner warning"><ShieldCheck size={13} /><span>Fictional maternal care examples only. This dashboard does not produce diagnoses, alerts, or clinical risk predictions.</span></div><StatCards items={[
-    { label: "Demo pregnancy profiles", value: "18", change: "+2 this month", icon: <UsersRound size={15} />, tint: "mint-icon" },
+  return <><PageHeading section="maternal" action={<button className="ui-button primary" type="button" onClick={() => toast.info("Pregnancy profiles are not available yet.")}><Plus size={13} /> Add profile</button>} /><div className="notice-banner warning"><ShieldCheck size={13} /><span>Fictional maternal care examples only. This dashboard does not produce diagnoses, alerts, or clinical risk predictions.</span></div><StatCards items={[
+    { label: "Sample pregnancy profiles", value: "18", change: "+2 this month", icon: <UsersRound size={15} />, tint: "mint-icon" },
     { label: "Visits scheduled", value: "06", change: "This week", icon: <CalendarDays size={15} />, tint: "blue-icon" },
     { label: "Follow-ups due", value: "03", change: "Review schedule", icon: <BellRing size={15} />, tint: "peach-icon", warning: true },
     { label: "Clinician-reviewed notes", value: "12", change: "Sample records", icon: <BadgeCheck size={15} />, tint: "purple-icon" },
-  ]} /><Panel title="Antenatal visit schedule" subtitle="Fictional records · all values for demonstration"><div className="table-wrap"><table className="data-table"><thead><tr><th>Patient</th><th>Area</th><th>Pregnancy stage</th><th>Next visit</th><th>Review status</th><th>Action</th></tr></thead><tbody>{maternalVisits.map((visit) => <tr key={visit.name}><td><span className="table-primary">{visit.name}</span><span className="table-secondary">Fictional community profile</span></td><td>{visit.area}</td><td>{visit.week}</td><td>{visit.nextVisit}</td><td><span className={`status-badge${visited.includes(visit.name) ? "" : " pending"}`}>{visited.includes(visit.name) ? "Visit logged" : "Clinician reviewed"}</span></td><td><button className="table-action-link" type="button" onClick={() => { setVisited((list) => list.includes(visit.name) ? list : [...list, visit.name]); toast.success("Demo follow-up marked complete."); }}>Log follow-up</button></td></tr>)}</tbody></table></div></Panel><div className="content-grid equal"><Panel title="Care visit timeline" subtitle="Example steps for a community follow-up"><div className="schedule-list"><div className="schedule-item"><span className="schedule-indicator"><Check size={12} /></span><span className="schedule-copy"><b>Routine antenatal visit</b><small>10 May · Fictional record</small></span><span className="status-badge">Complete</span></div><div className="schedule-item"><span className="schedule-indicator amber"><CalendarDays size={12} /></span><span className="schedule-copy"><b>Next scheduled check-in</b><small>18 May · Sample schedule</small></span><span className="status-badge pending">Planned</span></div></div></Panel><Panel title="Referral coordination" subtitle="Demo follow-up status"><div className="notice-banner"><Stethoscope size={13} /><span>One fictional referral is marked as awaiting clinician review. Follow your organization’s established clinical workflow.</span></div></Panel></div></>;
+  ]} /><Panel title="Antenatal visit schedule" subtitle="Fictional records · sample values only"><div className="table-wrap"><table className="data-table"><thead><tr><th>Patient</th><th>Area</th><th>Pregnancy stage</th><th>Next visit</th><th>Review status</th><th>Action</th></tr></thead><tbody>{maternalVisits.map((visit) => <tr key={visit.name}><td><span className="table-primary">{visit.name}</span><span className="table-secondary">Fictional community profile</span></td><td>{visit.area}</td><td>{visit.week}</td><td>{visit.nextVisit}</td><td><span className={`status-badge${visited.includes(visit.name) ? "" : " pending"}`}>{visited.includes(visit.name) ? "Visit logged" : "Clinician reviewed"}</span></td><td><button className="table-action-link" type="button" onClick={() => { setVisited((list) => list.includes(visit.name) ? list : [...list, visit.name]); toast.success("Sample follow-up marked complete."); }}>Log follow-up</button></td></tr>)}</tbody></table></div></Panel><div className="content-grid equal"><Panel title="Care visit timeline" subtitle="Example steps for a community follow-up"><div className="schedule-list"><div className="schedule-item"><span className="schedule-indicator"><Check size={12} /></span><span className="schedule-copy"><b>Routine antenatal visit</b><small>10 May · Fictional record</small></span><span className="status-badge">Complete</span></div><div className="schedule-item"><span className="schedule-indicator amber"><CalendarDays size={12} /></span><span className="schedule-copy"><b>Next scheduled check-in</b><small>18 May · Sample schedule</small></span><span className="status-badge pending">Planned</span></div></div></Panel><Panel title="Referral coordination" subtitle="Sample follow-up status"><div className="notice-banner"><Stethoscope size={13} /><span>One fictional referral is marked as awaiting clinician review. Follow your organization’s established clinical workflow.</span></div></Panel></div></>;
 }
 
 const adminRoles: { label: string; count: string; icon: LucideIcon }[] = [
@@ -552,12 +750,12 @@ const adminRoles: { label: string; count: string; icon: LucideIcon }[] = [
 ];
 
 function AdminDashboard() {
-  return <><PageHeading section="dashboard" title="Platform overview" subtitle="A snapshot of the SwasthyaSetu demo ecosystem." action={<button type="button" className="ui-button" onClick={() => toast.info("Export is not connected; all data is mock data.")}><FileText size={13} /> Export overview</button>} /><StatCards items={[
-    { label: "Demo users", value: "2,840", change: "+12.8%", icon: <UsersRound size={15} />, tint: "mint-icon" },
+  return <><PageHeading section="dashboard" title="Platform overview" subtitle="A snapshot of the SwasthyaSetu sample ecosystem." action={<button type="button" className="ui-button" onClick={() => toast.info("Export is not connected; all data is mock data.")}><FileText size={13} /> Export overview</button>} /><StatCards items={[
+    { label: "Sample users", value: "2,840", change: "+12.8%", icon: <UsersRound size={15} />, tint: "mint-icon" },
     { label: "Pharmacy partners", value: "186", change: "+8 this month", icon: <Store size={15} />, tint: "blue-icon" },
     { label: "Healthcare providers", value: "94", change: "+6 this month", icon: <Stethoscope size={15} />, tint: "peach-icon" },
     { label: "Health workers", value: "312", change: "+18 this month", icon: <HeartPulse size={15} />, tint: "purple-icon" },
-  ]} /><div className="content-grid"><SalesChart /><Panel title="Platform activity" subtitle="Illustrative demo event summary"><div className="activity-stats"><div><b>1,284</b><small>Prescription demos</small></div><div><b>682</b><small>Pharmacy searches</small></div><div><b>95.4%</b><small>Demo availability</small></div></div><div className="notice-banner warning"><AlertCircle size={13} /><span>All counts and activity metrics on this admin dashboard are mock data.</span></div></Panel></div><div className="content-grid equal"><Panel title="Participating pharmacies" subtitle="Sample partner accounts"><div className="schedule-list">{pharmacies.slice(0, 3).map((pharmacy) => <div className="schedule-item" key={pharmacy.name}><span className="schedule-indicator"><Store size={12} /></span><span className="schedule-copy"><b>{pharmacy.name}</b><small>{pharmacy.area}</small></span><span className="status-badge">Demo partner</span></div>)}</div></Panel><Panel title="User management" subtitle="Role overview"><div className="admin-roles">{adminRoles.map(({ label, count, icon: Icon }) => <div key={label}><Icon size={14} /><span>{label}</span><b>{count}</b><button type="button" aria-label={`Manage ${label}`} onClick={() => toast.info(`${label} management is a mock admin interaction.`)}>Manage</button></div>)}</div></Panel></div></>;
+  ]} /><div className="content-grid"><SalesChart /><Panel title="Platform activity" subtitle="Illustrative sample event summary"><div className="activity-stats"><div><b>1,284</b><small>Prescription records</small></div><div><b>682</b><small>Pharmacy searches</small></div><div><b>95.4%</b><small>Sample availability</small></div></div><div className="notice-banner warning"><AlertCircle size={13} /><span>All counts and activity metrics on this admin dashboard are mock data.</span></div></Panel></div><div className="content-grid equal"><Panel title="Participating pharmacies" subtitle="Sample partner accounts"><div className="schedule-list">{pharmacies.slice(0, 3).map((pharmacy) => <div className="schedule-item" key={pharmacy.name}><span className="schedule-indicator"><Store size={12} /></span><span className="schedule-copy"><b>{pharmacy.name}</b><small>{pharmacy.area}</small></span><span className="status-badge">Sample partner</span></div>)}</div></Panel><Panel title="User management" subtitle="Role overview"><div className="admin-roles">{adminRoles.map(({ label, count, icon: Icon }) => <div key={label}><Icon size={14} /><span>{label}</span><b>{count}</b><button type="button" aria-label={`Manage ${label}`} onClick={() => toast.info(`${label} management is a mock admin interaction.`)}>Manage</button></div>)}</div></Panel></div></>;
 }
 
 function Modal({ title, description, onClose, children }: { title: string; description: string; onClose: () => void; children: React.ReactNode }) {

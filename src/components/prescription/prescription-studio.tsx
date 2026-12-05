@@ -63,7 +63,7 @@ export function PrescriptionStudio() {
         reader.readAsDataURL(file);
       } else setImage(null);
     } else {
-      setFileName("Sample prescription · demonstration");
+      setFileName("Sample prescription preview");
       setImage(null);
     }
     setStatus("processing");
@@ -106,7 +106,7 @@ export function PrescriptionStudio() {
     }));
     addMedicines(next);
     setConfirmed(true);
-    toast.success("Demo medicines confirmed for this session.");
+    toast.success("Sample medicines confirmed for this session.");
   }
 
   function openHistory(id: string) {
@@ -123,14 +123,14 @@ export function PrescriptionStudio() {
   return (
     <>
       <PageHeading title="Prescription intelligence" subtitle="A simulated review flow. Nothing here reads or interprets a real prescription." action={<Button type="button" onClick={() => document.getElementById("history")?.scrollIntoView({ behavior: "smooth" })}><Pill size={13} /> History</Button>} />
-      <div className="notice-banner warning"><Sparkles size={14} /><span><b>Simulated AI demonstration.</b> Uploaded files stay in your browser. The fields below are fictional sample data, not a diagnosis or a reading from a trained model.</span></div>
+      <div className="notice-banner warning"><Sparkles size={14} /><span><b>Simulated AI preview.</b> Uploaded files stay in your browser. The fields below are fictional sample data, not a diagnosis or a reading from a trained model.</span></div>
       <div className="scanner-layout">
         <section className="upload-panel">
           <h2>Upload a prescription</h2>
           <p>Drop an image to preview it, or open the sample document.</p>
           {image ? <Image className="uploaded-preview" src={image} alt={`Local preview of ${fileName}`} width={520} height={280} unoptimized /> : fileName ? (
             <div className="demo-document">
-              <div className="demo-document-top"><span>DEMO CLINIC · DHAKA</span><FileImage size={13} /></div>
+              <div className="demo-document-top"><span>SAMPLE CLINIC · DHAKA</span><FileImage size={13} /></div>
               <h3>Sample prescription</h3>
               <p>Patient: <span className="demo-scribble">Samira Rahman</span><br />Date: 12 May 2026</p>
               <p className="demo-scribble">Metformin 500 mg — 1 tab, twice daily, 30 days<br />Vitamin D3 1000 IU — 1 tab, once daily, 14 days</p>
@@ -150,11 +150,11 @@ export function PrescriptionStudio() {
         </section>
         <section className="scan-result">
           <div className="scan-result-header">
-            <div><h2>Extracted medicine information</h2><p>Edit any field, then confirm the sample list.</p></div>
+            <div><h2>Extracted medicine information</h2><p>Edit any field, then confirm the medicine list.</p></div>
             {status === "ready" ? <span className="scan-status"><BadgeCheck size={11} /> Simulated result</span> : null}
           </div>
-          {status === "empty" ? <div className="empty-state"><span className="upload-icon"><FileText size={18} /></span><b>Review starts here</b><p>Choose the sample prescription to see editable demo fields and confidence labels.</p></div> : null}
-          {status === "processing" ? <div className="processing-state"><span className="processing-spinner" /><b>{steps[step]}</b><p>This animation is a product demonstration. No model is analyzing the file.</p></div> : null}
+          {status === "empty" ? <div className="empty-state"><span className="upload-icon"><FileText size={18} /></span><b>Review starts here</b><p>Choose the sample prescription to see editable sample fields and confidence labels.</p></div> : null}
+          {status === "processing" ? <div className="processing-state"><span className="processing-spinner" /><b>{steps[step]}</b><p>Preview animation only. No model is analyzing the file.</p></div> : null}
           {status === "ready" ? (
             <>
               {medicines.map((medicine, index) => (
@@ -183,7 +183,7 @@ export function PrescriptionStudio() {
           ) : null}
         </section>
       </div>
-      <Panel title="Prescription history" subtitle="Fictional records for the demo" className="prescription-history">
+      <Panel title="Prescription history" subtitle="Fictional sample records" className="prescription-history">
         <div id="history">
           <DataTable columns={["Prescription", "Provider", "Date", "Status", ""]}>
             {prescriptionHistory.map((item) => (

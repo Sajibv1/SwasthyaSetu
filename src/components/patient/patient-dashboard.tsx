@@ -33,7 +33,7 @@ export function PatientDashboard() {
         <span className="profile-avatar large">SR</span>
         <div>
           <b>Samira Rahman</b>
-          <p>34 · Dhanmondi, Dhaka · {bn ? "ডেমো প্রোফাইল" : "Fictional demo profile"}</p>
+          <p>34 · Dhanmondi, Dhaka · {bn ? "কাল্পনিক প্রোফাইল" : "Fictional sample profile"}</p>
         </div>
         <StatusBadge tone="neutral">{bn ? "নমুনা রেকর্ড" : "Sample record"}</StatusBadge>
       </section>
@@ -59,7 +59,7 @@ export function PatientDashboard() {
             </ResponsiveContainer>
           </div>
         </ChartCard>
-        <Panel title={bn ? "আজকের ওষুধ" : "Today’s medication schedule"} subtitle={bn ? "স্থানীয় ডেমো অবস্থা" : "Local demo status"} action={<Link className="panel-link" href="/patient/medications">{bn ? "সব দেখুন" : "See schedule"} <ArrowRight size={12} /></Link>}>
+        <Panel title={bn ? "আজকের ওষুধ" : "Today’s medication schedule"} subtitle={bn ? "স্থানীয় নমুনা অবস্থা" : "Local sample status"} action={<Link className="panel-link" href="/patient/medications">{bn ? "সব দেখুন" : "See schedule"} <ArrowRight size={12} /></Link>}>
           <div className="schedule-list">
             {reminders.map((item) => (
               <div className="schedule-item" key={item.id}>

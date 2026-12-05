@@ -65,7 +65,7 @@ export function PharmacyFinder() {
     if (!detail || !match) return;
     const listing = detail.stock.find((item) => item.medicineId === match.id);
     const id = `ORD-${2400 + Math.floor(Math.random() * 400)}`;
-    addOrder({ id, customer: "Samira Rahman · demo", items: `${match.brand} ${match.strength}`, total: currency(listing?.price ?? 0), status: "New", pharmacyId: detail.id });
+    addOrder({ id, customer: "Samira Rahman · sample", items: `${match.brand} ${match.strength}`, total: currency(listing?.price ?? 0), status: "New", pharmacyId: detail.id });
     setConfirming(false);
     setReceipt(id);
     toast.success("Sample order request saved in this session.");
@@ -76,7 +76,7 @@ export function PharmacyFinder() {
   return (
     <>
       <PageHeading title="Smart pharmacy network" subtitle="Search sample listings by brand or generic name. Inventory is not live." />
-      <div className="notice-banner warning"><AlertCircle size={13} /><span>Prices, distances, hours, and stock badges are fictional demonstration data. Nothing here is a verified or live inventory.</span></div>
+      <div className="notice-banner warning"><AlertCircle size={13} /><span>Prices, distances, hours, and stock badges are fictional sample data. Nothing here is a verified or live inventory.</span></div>
       <Panel title="Find a medicine" subtitle="Try Glycomet, Metformin, Napa, or Folic acid">
         <div className="finder-tools">
           <SearchInput label="Search medicine by brand or generic name" value={query} onChange={setQuery} placeholder="Brand or generic name" />
@@ -97,9 +97,9 @@ export function PharmacyFinder() {
                   <span><h3>{pharmacy.name}</h3><p>{pharmacy.address}</p></span>
                   <StatusBadge tone={pharmacy.open ? "success" : "pending"}>{pharmacy.open ? "Open · sample" : "Closed · sample"}</StatusBadge>
                 </div>
-                <div className="pharmacy-meta"><span><MapPin size={11} /> {pharmacy.distance}</span><span><Star size={11} /> {pharmacy.rating} demo</span><span><Clock3 size={11} /> {pharmacy.hours}</span></div>
+                <div className="pharmacy-meta"><span><MapPin size={11} /> {pharmacy.distance}</span><span><Star size={11} /> {pharmacy.rating} sample rating</span><span><Clock3 size={11} /> {pharmacy.hours}</span></div>
                 <div className="inventory-availability">
-                  <span>{listing ? <><StatusBadge tone={tone[listing.stock]}>{listing.stock}</StatusBadge> <b>{currency(listing.price)}</b></> : "Medicine not in this sample list"}</span>
+                  <span>{listing ? <><StatusBadge tone={tone[listing.stock]}>{listing.stock}</StatusBadge> <b>{currency(listing.price)}</b></> : "Medicine not in the current catalog"}</span>
                   <div className="table-actions">
                     <button type="button" className={`filter-chip${selected.includes(pharmacy.id) ? " selected" : ""}`} onClick={() => toggle(pharmacy.id)}>{selected.includes(pharmacy.id) ? "Selected" : "Compare"}</button>
                     <Button type="button" onClick={() => { setDetail(pharmacy); setReceipt(null); }}>Details</Button>
@@ -130,8 +130,8 @@ export function PharmacyFinder() {
         <Modal title={detail.name} description="Fictional pharmacy profile · sample stock only" onClose={() => setDetail(null)}>
           <div className="pharmacy-modal-info">
             <div className="pharmacy-meta"><span><MapPin size={12} /> {detail.address}</span><span><Clock3 size={12} /> {detail.hours}</span><span><Phone size={12} /> {detail.phone}</span></div>
-            {match ? <div className="notice-banner">Request <b>{match.brand}</b> ({match.generic}) from this sample listing.</div> : <div className="notice-banner warning">Search a catalog medicine before sending a sample request.</div>}
-            {receipt ? <div className="notice-banner"><b>Request {receipt} saved.</b> It now appears in the pharmacy orders demo.</div> : null}
+            {match ? <div className="notice-banner">Request <b>{match.brand}</b> ({match.generic}) from this listing.</div> : <div className="notice-banner warning">Search a catalog medicine before sending a sample request.</div>}
+            {receipt ? <div className="notice-banner"><b>Request {receipt} saved.</b> It now appears in sample pharmacy orders.</div> : null}
           </div>
           <div className="modal-actions">
             <Button type="button" onClick={() => setDetail(null)}>Close</Button>
@@ -139,7 +139,7 @@ export function PharmacyFinder() {
           </div>
         </Modal>
       ) : null}
-      {confirming && detail ? <ConfirmationDialog title="Send sample request?" description={`${detail.name} will show this as a new demo order.`} confirmLabel="Confirm request" onClose={() => setConfirming(false)} onConfirm={placeOrder} /> : null}
+      {confirming && detail ? <ConfirmationDialog title="Send sample request?" description={`${detail.name} will show this as a sample order.`} confirmLabel="Confirm request" onClose={() => setConfirming(false)} onConfirm={placeOrder} /> : null}
     </>
   );
 }

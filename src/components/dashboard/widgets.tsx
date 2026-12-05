@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export function PageHeading({ eyebrow = "SWASTHYASETU · DEMO WORKSPACE", title, subtitle, action }: { eyebrow?: string; title: string; subtitle: string; action?: React.ReactNode }) {
+export function PageHeading({ eyebrow = "SWASTHYASETU · CARE WORKSPACE", title, subtitle, action }: { eyebrow?: string; title: string; subtitle: string; action?: React.ReactNode }) {
   return (
     <div className="page-heading">
       <div>

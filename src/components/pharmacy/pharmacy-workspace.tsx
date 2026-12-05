@@ -57,7 +57,7 @@ function OrderTable({ limit }: { limit?: number }) {
           <td>{order.items}</td>
           <td>{order.total}</td>
           <td><StatusBadge tone={order.status === "New" ? "pending" : order.status === "Completed" ? "neutral" : "success"}>{order.status}</StatusBadge></td>
-          <td><button type="button" className="table-action-link" onClick={() => { advanceOrder(order.id); toast.success(order.status === "Completed" ? "Order already complete." : "Demo order status updated."); }}>{order.status === "Completed" ? "Done" : "Advance"}</button></td>
+          <td><button type="button" className="table-action-link" onClick={() => { advanceOrder(order.id); toast.success(order.status === "Completed" ? "Order already complete." : "Sample order status updated."); }}>{order.status === "Completed" ? "Done" : "Advance"}</button></td>
         </tr>
       ))}
     </DataTable>
@@ -82,8 +82,8 @@ export function PharmacyDashboard() {
           <div className="schedule-list">{low.map((item) => <div className="schedule-item" key={item.id}><span className="schedule-indicator amber"><Package size={12} /></span><span className="schedule-copy"><b>{item.name}</b><small>{item.stock} in stock · reorder at {item.reorder}</small></span><StatusBadge tone="pending">Low</StatusBadge></div>)}</div>
         </Panel>
       </div>
-      <Panel title="Recent orders" subtitle="Fictional requests, including ones placed in the patient demo" action={<Link className="panel-link" href="/pharmacy/orders">All orders <ArrowRight size={12} /></Link>}><OrderTable limit={4} /></Panel>
-      <div className="notice-banner warning"><Sparkles size={14} /><span><b>Demonstration insight.</b> Amoxicillin stock may require replenishment based on sample demand trends. This is not an actual prediction.</span></div>
+      <Panel title="Recent orders" subtitle="Fictional requests, including ones placed in the patient sample" action={<Link className="panel-link" href="/pharmacy/orders">All orders <ArrowRight size={12} /></Link>}><OrderTable limit={4} /></Panel>
+      <div className="notice-banner warning"><Sparkles size={14} /><span><b>Sample insight.</b> Amoxicillin stock may require replenishment based on sample demand trends. This is not an actual prediction.</span></div>
     </>
   );
 }
@@ -120,7 +120,7 @@ export function InventoryPage() {
         { label: "Expiring soon", value: String(inventory.filter((item) => item.expiresSoon).length).padStart(2, "0"), change: "Sample window", icon: <Clock3 size={15} />, tint: "blue-icon" },
         { label: "Sample sales", value: "৳ 18.4k", change: "+8.4%", icon: <ArrowUpRight size={15} />, tint: "purple-icon" },
       ]} />
-      <Panel title="Medicine stock" subtitle="Search and filter the demo catalog">
+      <Panel title="Medicine stock" subtitle="Search and filter the sample catalog">
         <div className="finder-tools"><SearchInput label="Search inventory" value={query} onChange={setQuery} placeholder="Search brand or generic" /></div>
         <FilterChips options={categories} value={filter} onChange={setFilter} />
         <DataTable columns={["Medicine", "Category", "Stock", "Price", "Expiry", "Status", ""]}>
@@ -150,7 +150,7 @@ export function InventoryPage() {
             addInventory({ id: `new-${Date.now()}`, ...values, expiresSoon: values.expiry.includes("2027") && values.expiry.startsWith("Feb") });
             setAdding(false);
             form.reset();
-            toast.success("Demo medicine added.");
+            toast.success("Sample medicine added.");
           })}>
             <Field id="add-name" label="Medicine name" error={form.formState.errors.name?.message} register={form.register("name")} />
             <Field id="add-generic" label="Generic name" error={form.formState.errors.generic?.message} register={form.register("generic")} />
@@ -163,11 +163,11 @@ export function InventoryPage() {
         </Modal>
       ) : null}
       {editing ? (
-        <Modal title={`Edit ${editing.name}`} description="Update this demo inventory row." onClose={() => setEditing(null)}>
+        <Modal title={`Edit ${editing.name}`} description="Update this sample inventory row." onClose={() => setEditing(null)}>
           <form className="modal-form" onSubmit={editForm.handleSubmit((values) => {
             updateInventory(editing.id, values);
             setEditing(null);
-            toast.success("Demo inventory updated.");
+            toast.success("Sample inventory updated.");
           })}>
             <Field id="edit-name" label="Medicine name" error={editForm.formState.errors.name?.message} register={editForm.register("name")} />
             <Field id="edit-stock" label="Stock quantity" type="number" error={editForm.formState.errors.stock?.message} register={editForm.register("stock")} />
@@ -205,15 +205,15 @@ export function AnalyticsPage() {
   return (
     <>
       <PageHeading title="Demand analytics" subtitle="Charts on this page use mock numbers." />
-      <div className="notice-banner warning"><Sparkles size={13} /><span>Demonstration analytics only. They do not describe real sales or future demand.</span></div>
+      <div className="notice-banner warning"><Sparkles size={13} /><span>Sample analytics only. They do not describe real sales or future demand.</span></div>
       <div className="content-grid">
         <SalesChart />
         <ChartCard title="Sample order volume" subtitle="Fictional orders per day">
           <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><BarChart data={salesData} margin={{ top: 12, right: 8, left: -12 }}><CartesianGrid stroke="#f0f3f1" vertical={false} /><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#98a39c", fontSize: 12 }} /><YAxis tickLine={false} axisLine={false} tick={{ fill: "#a1aaa5", fontSize: 12 }} /><Tooltip /><Bar dataKey="orders" fill="#2563EB" radius={[4, 4, 0, 0]} maxBarSize={26} /></BarChart></ResponsiveContainer></div>
         </ChartCard>
       </div>
-      <Panel title="Illustrative inventory insight" subtitle="Clearly labeled demonstration card">
-        <div className="notice-banner warning"><Sparkles size={14} /><span>Amoxicillin stock may require replenishment based on sample demand trends. This sentence is a scripted demo insight, not a forecast from a model.</span></div>
+      <Panel title="Illustrative inventory insight" subtitle="Clearly labeled sample card">
+        <div className="notice-banner warning"><Sparkles size={14} /><span>Amoxicillin stock may require replenishment based on sample demand trends. This sentence is a scripted sample insight, not a forecast from a model.</span></div>
         <div className="demand-list">{[["Pain relief", "78%"], ["Diabetes care", "62%"], ["Maternal care", "48%"], ["Allergy care", "41%"]].map(([name, value]) => <div className="demand-row" key={name}><span><b>{name}</b><small>Sample interest</small></span><div className="demand-bar"><i style={{ width: value }} /></div><strong>{value}</strong></div>)}</div>
       </Panel>
     </>

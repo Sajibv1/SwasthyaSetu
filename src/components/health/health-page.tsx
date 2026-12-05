@@ -28,7 +28,7 @@ export function HealthPage() {
   const form = useForm<MealForm>({ resolver: zodResolver(mealSchema), defaultValues: { name: "", note: "" } });
 
   function save(values: MealForm) {
-    addMeal({ id: `meal-${Date.now()}`, name: values.name, note: values.note, time: "Logged just now · demo" });
+    addMeal({ id: `meal-${Date.now()}`, name: values.name, note: values.note, time: "Logged just now · sample" });
     form.reset();
     toast.success("Sample meal note added to this session.");
   }
@@ -41,7 +41,7 @@ export function HealthPage() {
         <div className="health-metric"><small>Blood glucose · sample</small><strong>6.0</strong><span>mmol/L · 14 Dec 2026</span></div>
         <div className="health-metric"><small>Blood pressure · sample</small><strong>121/80</strong><span>mmHg · 14 Dec 2026</span></div>
         <div className="health-metric"><small>Weight · sample</small><strong>64.2 kg</strong><span>Logged 08 Dec 2026</span></div>
-        <div className="health-metric"><small>Appointments</small><strong>02</strong><span>Next: 18 Dec · demo</span></div>
+        <div className="health-metric"><small>Appointments</small><strong>02</strong><span>Next: 18 Dec · sample</span></div>
       </div>
       <div className="content-grid">
         <ChartCard title="Blood glucose history" subtitle="mmol/L · mock series" range={glucoseRange} ranges={["This week", "This month"]} onRange={setGlucoseRange}>
@@ -56,11 +56,11 @@ export function HealthPage() {
           <div className="schedule-list">
             <div className="schedule-item"><span className="schedule-indicator"><Activity size={12} /></span><span className="schedule-copy"><b>Glucose sample logged · 6.0 mmol/L</b><small>14 Dec 2026</small></span></div>
             <div className="schedule-item"><span className="schedule-indicator"><Activity size={12} /></span><span className="schedule-copy"><b>Blood pressure sample · 121/80</b><small>14 Dec 2026</small></span></div>
-            <div className="schedule-item"><span className="schedule-indicator amber"><CalendarDays size={12} /></span><span className="schedule-copy"><b>Appointment reminder</b><small>18 Dec · general check-up · demo</small></span></div>
+            <div className="schedule-item"><span className="schedule-indicator amber"><CalendarDays size={12} /></span><span className="schedule-copy"><b>Appointment reminder</b><small>18 Dec · general check-up · sample</small></span></div>
           </div>
           <div className="notice-banner warning">Educational note: tracking a measurement over time can make conversations with a clinician easier. This chart does not say whether a value is healthy for you.</div>
         </Panel>
-        <Panel title="Meal log" subtitle="Personal demo notes">
+        <Panel title="Meal log" subtitle="Personal notes">
           <form className="modal-form" onSubmit={form.handleSubmit(save)}>
             <div className="field"><label htmlFor="meal-name">Meal</label><input id="meal-name" {...form.register("name")} placeholder="Example: rice and vegetables" />{form.formState.errors.name ? <small className="form-error">{form.formState.errors.name.message}</small> : null}</div>
             <div className="field"><label htmlFor="meal-note">Note</label><input id="meal-note" {...form.register("note")} placeholder="Example: eaten at home" />{form.formState.errors.note ? <small className="form-error">{form.formState.errors.note.message}</small> : null}</div>

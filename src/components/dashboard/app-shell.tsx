@@ -173,8 +173,8 @@ export function AppShell({
           </div>
           <div className="profile-mini">
             <span className="profile-avatar">{role === "pharmacy" ? "GC" : role === "doctor" ? "DR" : role === "health-worker" ? "CH" : role === "admin" ? "AD" : "SR"}</span>
-            <span className="profile-info"><b>{role === "pharmacy" ? "Green Cross" : role === "doctor" ? "Dr. A. Rahman" : role === "health-worker" ? "Community care" : role === "admin" ? "Demo admin" : "Samira Rahman"}</b><small>{roleNames[role]} demo account</small></span>
-            <button type="button" aria-label="Profile settings" onClick={() => toast.info("Profile settings are part of this demo.")}><Settings size={14} /></button>
+            <span className="profile-info"><b>{role === "pharmacy" ? "Green Cross" : role === "doctor" ? "Dr. A. Rahman" : role === "health-worker" ? "Community care" : role === "admin" ? "Administrator" : "Samira Rahman"}</b><small>{roleNames[role]} account</small></span>
+            <button type="button" aria-label="Profile settings" onClick={() => toast.info("Profile settings are not available yet.")}><Settings size={14} /></button>
           </div>
         </div>
       </aside>
@@ -221,7 +221,7 @@ export function AppShell({
               </button>
               {showNotifications && <div className="notification-popover"><b>Notifications</b><p><span className="notification-dot" />Your 12:30 PM medication reminder is coming up.</p><p><span className="notification-dot blue" />You have an upcoming care visit this week.</p></div>}
             </div>
-            <select className="role-switch" aria-label="Switch demo workspace" value={role} onChange={(event) => switchRole(event.target.value)}>
+            <select className="role-switch" aria-label="Switch workspace" value={role} onChange={(event) => switchRole(event.target.value)}>
               {Object.entries(roleNames).map(([value, label]) => <option value={value} key={value}>{translate(label)} {language === "bn" ? "ভিউ" : "view"}</option>)}
             </select>
           </div>

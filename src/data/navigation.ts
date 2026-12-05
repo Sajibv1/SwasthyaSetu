@@ -42,11 +42,11 @@ export const roleLinks: Record<Role, NavLink[]> = {
 export const roles: Role[] = ["patient", "pharmacy", "doctor", "health-worker", "admin"];
 
 export const demoAccounts: DemoAccount[] = [
-  { role: "patient", name: "Samira Rahman", email: "samira@demo.swasthyasetu.app", password: "patient-demo", title: "Patient demo" },
-  { role: "pharmacy", name: "Green Cross Pharmacy", email: "greencross@demo.swasthyasetu.app", password: "pharmacy-demo", title: "Pharmacy demo" },
-  { role: "doctor", name: "Dr. Ayesha Rahman", email: "dr.rahman@demo.swasthyasetu.app", password: "doctor-demo", title: "Doctor demo" },
-  { role: "health-worker", name: "Nasreen Akter", email: "nasreen@demo.swasthyasetu.app", password: "worker-demo", title: "Health worker demo" },
-  { role: "admin", name: "Platform admin", email: "admin@demo.swasthyasetu.app", password: "admin-demo", title: "Admin demo" },
+  { role: "patient", name: "Samira Rahman", email: "samira@demo.swasthyasetu.app", password: "patient-demo", title: "Patient sample" },
+  { role: "pharmacy", name: "Green Cross Pharmacy", email: "greencross@demo.swasthyasetu.app", password: "pharmacy-demo", title: "Pharmacy sample" },
+  { role: "doctor", name: "Dr. Ayesha Rahman", email: "dr.rahman@demo.swasthyasetu.app", password: "doctor-demo", title: "Doctor sample" },
+  { role: "health-worker", name: "Nasreen Akter", email: "nasreen@demo.swasthyasetu.app", password: "worker-demo", title: "Health worker sample" },
+  { role: "admin", name: "Platform admin", email: "admin@demo.swasthyasetu.app", password: "admin-demo", title: "Admin sample" },
 ];
 
 export const bengaliLabels: Record<string, string> = {

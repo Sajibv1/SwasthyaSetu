@@ -5,7 +5,7 @@ import { useState } from "react";
 
 const notes = [
   "12:30 PM medication reminder is on today’s sample schedule.",
-  "A demo care visit is listed for this week.",
+  "A sample care visit is listed for this week.",
   "Pharmacy availability on this prototype is sample data.",
 ];
 

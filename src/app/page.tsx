@@ -33,7 +33,7 @@ const features = [
     icon: Store,
     title: "A smarter pharmacy network",
     description:
-      "Discover nearby pharmacies and compare demo availability in one connected experience.",
+      "Discover nearby pharmacies and compare sample availability in one connected experience.",
     color: "blue",
   },
   {
@@ -71,14 +71,14 @@ export default function Home() {
           <a href="#impact">Our impact</a>
         </nav>
         <div className="nav-actions">
-          <Link className="language-toggle" href="/patient/assistant" aria-label="Open language options in the demo">
+          <Link className="language-toggle" href="/patient/assistant" aria-label="Open language options">
             EN <span>⌄</span>
           </Link>
           <Link className="button button-quiet" href="/signin">
             Sign in
           </Link>
           <Link className="button button-dark" href="/patient/dashboard">
-            Explore <span>demo</span> <ArrowRight size={16} />
+            Explore platform <ArrowRight size={16} />
           </Link>
           <details className="marketing-mobile-menu">
             <summary aria-label="Open navigation menu">
@@ -137,7 +137,7 @@ export default function Home() {
               <div className="routine-line"><span className="routine-time">12:30</span><span className="routine-dot upcoming"><Pill size={10} /></span><span className="routine-name"><b>Metformin 500 mg</b><small>1 tablet · after lunch</small></span><span className="routine-next">In 2h</span></div>
             </div>
           </div>
-          <div className="art-caption"><span><span className="caption-dot" /> A clearer picture of your health</span><span>DEMO PREVIEW</span></div>
+          <div className="art-caption"><span><span className="caption-dot" /> A clearer picture of your health</span><span>PRODUCT PREVIEW</span></div>
         </div>
 
         <div className="hero-bottom-note"><span>DESIGNED FOR EVERYDAY CARE</span><span>SCROLL TO EXPLORE <ArrowDown size={13} /></span></div>
@@ -170,7 +170,7 @@ export default function Home() {
           <div className="eyebrow">A JOURNEY THAT MAKES SENSE</div>
           <h2>Care shouldn&apos;t feel<br />like a <em>puzzle.</em></h2>
           <p>Bring your everyday health steps into one simple, familiar place.</p>
-          <Link className="button button-dark" href="/patient/prescriptions">Try prescription demo <ArrowRight size={15} /></Link>
+          <Link className="button button-dark" href="/patient/prescriptions">Explore prescriptions <ArrowRight size={15} /></Link>
         </div>
         <div className="journey-steps">
           {steps.map(([number, title, description], index) => (

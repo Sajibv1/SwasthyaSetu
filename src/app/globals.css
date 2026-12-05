@@ -342,10 +342,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .medicine-card-time { color: #67756c; font-size: var(--fs-sm); white-space: nowrap; }
 
 .calendar-strip { display: grid; grid-template-columns: repeat(7, minmax(42px, 1fr)); gap: 6px; margin-bottom: 14px; overflow-x: auto; }
-.calendar-day { padding: 10px 4px; border: 1px solid #edf1ee; border-radius: 7px; color: #77837b; background: white; text-align: center; font-size: var(--fs-xs); font-weight: 550; }
+.calendar-day { width: 100%; padding: 10px 4px; border: 1px solid #edf1ee; border-radius: 7px; color: #77837b; background: white; text-align: center; font-size: var(--fs-xs); font-weight: 550; cursor: pointer; transition: border-color .15s,background-color .15s,color .15s; }
+.calendar-day:hover { border-color: #b8ddc8; }
+.calendar-day:focus-visible { outline: 2px solid #68b98c; outline-offset: 2px; }
 .calendar-day b { display: block; margin-top: 4px; color: #33443a; font-size: var(--fs-panel-title); }
-.calendar-day.today { border-color: #b8ddc8; color: #198264; background: #eff8f2; }
-.calendar-day.today b { color: #198264; }
+.calendar-day.today,.calendar-day.selected { border-color: #b8ddc8; color: #198264; background: #eff8f2; }
+.calendar-day.today b,.calendar-day.selected b { color: #198264; }
 
 .quick-links { display: grid; }
 .quick-links a { min-height: 58px; display: flex; align-items: center; gap: 11px; padding: 8px 0; border-bottom: 1px solid #eff2f0; }

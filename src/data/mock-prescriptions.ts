@@ -16,7 +16,7 @@ export const prescriptionHistory: PrescriptionRecord[] = [
     title: "Omeprazole 20 mg",
     provider: "Dr. S. Kabir",
     date: "29 Apr 2026",
-    status: "Demo record",
+    status: "Sample record",
     medicineCount: 1,
     medicines: [
       {

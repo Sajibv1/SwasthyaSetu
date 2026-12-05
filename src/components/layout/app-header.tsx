@@ -60,7 +60,7 @@ export function AppHeader({ role }: { role: Role }) {
         </div>
         <button className="header-language" type="button" aria-label="Toggle interface language" onClick={toggleLanguage}>{language === "en" ? "EN" : "বাং"} <ChevronDown size={11} /></button>
         <NotificationDropdown />
-        <select className="role-switch" aria-label="Switch demo workspace" value={role} onChange={(event) => {
+        <select className="role-switch" aria-label="Switch workspace" value={role} onChange={(event) => {
           const next = roleLinks[event.target.value as Role]?.[0];
           if (next) router.push(next.href);
         }}>

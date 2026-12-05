@@ -26,7 +26,7 @@ export function MedicationsPage() {
     <>
       <PageHeading title="Medication management" subtitle="Sample schedules only. This screen does not recommend doses." action={<Button type="button" onClick={() => toast.info("New medicines are added from the prescription review.")}>From prescription</Button>} />
       <StatGrid items={[
-        { label: "Medicines", value: String(medicines.length).padStart(2, "0"), change: "Demo list", icon: <Pill size={15} />, tint: "mint-icon" },
+        { label: "Medicines", value: String(medicines.length).padStart(2, "0"), change: "Sample list", icon: <Pill size={15} />, tint: "mint-icon" },
         { label: "Today’s reminders", value: String(reminders.length).padStart(2, "0"), change: `${reminders.filter((item) => item.done).length} completed`, icon: <BellRing size={15} />, tint: "peach-icon" },
         { label: "Weekly adherence", value: "89%", change: "Sample chart", icon: <Check size={15} />, tint: "blue-icon" },
         { label: "Next refill", value: "8 days", change: "Metformin", icon: <Clock3 size={15} />, tint: "purple-icon" },
@@ -53,7 +53,7 @@ export function MedicationsPage() {
             ))}
           </div>
         </Panel>
-        <Panel title="Medication list" subtitle="Open a card for the demo detail drawer">
+        <Panel title="Medication list" subtitle="Open a card for sample details">
           <div className="medicine-list">
             {medicines.map((item) => (
               <button type="button" className="medicine-card medicine-button" key={item.id} onClick={() => setSelected(item)}>
@@ -65,7 +65,7 @@ export function MedicationsPage() {
           </div>
         </Panel>
       </div>
-      <Panel title="Reminder settings" subtitle="Local preferences for this demo session">
+      <Panel title="Reminder settings" subtitle="Local preferences for this session">
         <div className="settings-grid">
           {([
             ["morning", "Morning reminder", "08:00 AM"],
@@ -85,7 +85,7 @@ export function MedicationsPage() {
         <div className="drawer-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
           <aside className="drawer" role="dialog" aria-modal="true" aria-labelledby="medicine-drawer-title">
             <div className="modal-head">
-              <div><h2 id="medicine-drawer-title">{selected.name}</h2><p>{selected.strength} · demonstration detail</p></div>
+              <div><h2 id="medicine-drawer-title">{selected.name}</h2><p>{selected.strength} · sample details</p></div>
               <button className="icon-close" type="button" aria-label="Close medicine details" onClick={() => setSelected(null)}><X size={14} /></button>
             </div>
             <dl className="detail-list">
@@ -95,7 +95,7 @@ export function MedicationsPage() {
               <div><dt>Instructions</dt><dd>{selected.instructions}</dd></div>
             </dl>
             <StatusBadge tone={selected.withFood ? "pending" : "neutral"}>{selected.withFood ? "Sample: with food" : "Sample: timing noted"}</StatusBadge>
-            <div className="notice-banner warning">This drawer repeats the demo record. It is not dosing advice.</div>
+            <div className="notice-banner warning">This drawer shows fictional sample information. It is not dosing advice.</div>
           </aside>
         </div>
       ) : null}

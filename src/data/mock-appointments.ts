@@ -11,10 +11,10 @@ export const patients: DemoPatient[] = [
     visit: "Today, 10:30 AM",
     initials: "SR",
     consent: "Sample consent on file for this fictional record",
-    notes: "Routine follow-up. Patient asked to review a sample medicine list. Demonstration note only.",
+    notes: "Routine follow-up. Patient asked to review a sample medicine list. Sample note only.",
     prescriptions: [
-      { medicine: "Metformin 500 mg", date: "12 May 2026", status: "Active demo" },
-      { medicine: "Vitamin D3 1000 IU", date: "12 May 2026", status: "Active demo" },
+      { medicine: "Metformin 500 mg", date: "12 May 2026", status: "Active sample" },
+      { medicine: "Vitamin D3 1000 IU", date: "12 May 2026", status: "Active sample" },
     ],
   },
   {
@@ -28,7 +28,7 @@ export const patients: DemoPatient[] = [
     initials: "TA",
     consent: "Sample consent on file for this fictional record",
     notes: "Blood pressure values in this record are sample entries for the interface.",
-    prescriptions: [{ medicine: "Amlodipine 5 mg", date: "02 May 2026", status: "Active demo" }],
+    prescriptions: [{ medicine: "Amlodipine 5 mg", date: "02 May 2026", status: "Active sample" }],
   },
   {
     id: "nusrat",
@@ -41,7 +41,7 @@ export const patients: DemoPatient[] = [
     initials: "NJ",
     consent: "Sample consent on file for this fictional record",
     notes: "General wellness visit. No clinical conclusion is implied.",
-    prescriptions: [{ medicine: "Folic acid 5 mg", date: "20 Apr 2026", status: "Completed demo" }],
+    prescriptions: [{ medicine: "Folic acid 5 mg", date: "20 Apr 2026", status: "Completed sample" }],
   },
   {
     id: "fahim",
@@ -53,7 +53,7 @@ export const patients: DemoPatient[] = [
     visit: "Tomorrow, 09:00 AM",
     initials: "FC",
     consent: "Sample consent on file for this fictional record",
-    notes: "Lifestyle discussion placeholder. Educational demo only.",
+    notes: "Lifestyle discussion placeholder. Educational sample only.",
     prescriptions: [],
   },
 ];

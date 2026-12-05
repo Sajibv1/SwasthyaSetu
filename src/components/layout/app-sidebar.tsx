@@ -43,7 +43,7 @@ const profiles: Record<Role, { initials: string; name: string }> = {
   pharmacy: { initials: "GC", name: "Green Cross" },
   doctor: { initials: "DR", name: "Dr. A. Rahman" },
   "health-worker": { initials: "NA", name: "Nasreen Akter" },
-  admin: { initials: "AD", name: "Demo admin" },
+  admin: { initials: "AD", name: "Administrator" },
 };
 
 export function AppSidebar({ role }: { role: Role }) {
@@ -78,8 +78,8 @@ export function AppSidebar({ role }: { role: Role }) {
         </div>
         <div className="profile-mini">
           <span className="profile-avatar">{profile.initials}</span>
-          <span className="profile-info"><b>{profile.name}</b><small>{roleNames[role]} demo account</small></span>
-          <button type="button" aria-label="Profile settings" onClick={() => toast.info("Profile settings stay inside this demo.")}><Settings size={14} /></button>
+          <span className="profile-info"><b>{profile.name}</b><small>{roleNames[role]} account</small></span>
+          <button type="button" aria-label="Profile settings" onClick={() => toast.info("Profile settings are not available yet.")}><Settings size={14} /></button>
         </div>
       </div>
     </aside>

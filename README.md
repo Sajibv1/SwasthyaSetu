@@ -11,10 +11,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Run `npm run lint` and `npm run build` to validate the project.
 
-## Demo routes
+## Sample routes
 
 - `/` — Public product landing page
-- `/signin` — Choose a role-based demo workspace
+- `/signin` — Choose a role-based sample workspace
 - `/patient/dashboard`, `/patient/prescriptions`, `/patient/medications`, `/patient/pharmacies`, `/patient/assistant`, `/patient/health`
 - `/pharmacy/dashboard`, `/pharmacy/inventory`, `/pharmacy/orders`, `/pharmacy/analytics`
 - `/doctor/dashboard`, `/doctor/patients`, `/doctor/appointments`
